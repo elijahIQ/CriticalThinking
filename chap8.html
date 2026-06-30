@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical Reasoning Quiz | IQ Tech</title>
+
+<style>
+/* (Same CSS as before, only minor tweaks for MCQs) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+header { width: 100%; background: #003366; color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+nav { display: flex; justify-content: center; align-items: center; gap: 30px; background: #0055aa; padding: 12px; width: 100%; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+nav a:hover { color: #ffd700; }
+.page { display: flex; justify-content: center; gap: 20px; width: 100%; max-width: 1200px; align-items: flex-start; }
+.ad-side { width: 160px; background: #ddd; text-align: center; padding: 10px; font-weight: bold; border-radius: 10px; min-height: 300px; display: flex; justify-content: center; align-items: center; }
+.container { flex: 1; max-width: 900px; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); padding: 40px; transition: 0.3s ease; }
+.ad-inline { margin: 20px 0; background: #ccc; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; }
+.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.setup input { padding: 14px; border-radius: 12px; border: 1px solid #ddd; font-size: 15px; transition: 0.3s; }
+.setup input:focus { outline: none; border-color: #1e3c72; box-shadow: 0 0 10px rgba(30,60,114,0.3); }
+button { padding: 14px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.3s ease; }
+.start-btn { width: 100%; background: #1e3c72; color: white; margin-bottom: 15px; }
+.start-btn:hover { background: #2a5298; transform: translateY(-2px); }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+.nav-buttons button { background: #2a5298; color: white; flex: 1; }
+.nav-buttons button:hover { background: #1e3c72; }
+#submitAll { display: none; width: 100%; margin-top: 20px; background: #28a745; color: white; }
+#submitAll:hover { background: #1f7d36; }
+.timer { text-align: center; font-weight: bold; font-size: 18px; margin: 20px 0; color: #c0392b; }
+.question-box { background: #f8f9fb; padding: 18px; border-radius: 18px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.question-box p { margin-bottom: 8px; font-weight: 500; }
+.feedback { margin-top: 6px; font-weight: bold; }
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+#scoreBox { margin-top: 20px; padding: 15px; border-radius: 15px; background: #eafaf1; border-left: 6px solid #28a745; font-weight: bold; text-align: center; font-size: 18px; }
+.ad-bottom { width: 100%; background: #ccc; text-align: center; padding: 15px; font-weight: bold; border-radius: 8px; margin-top: 20px; }
+@media(max-width:900px){ .ad-side { display: none; } .setup { grid-template-columns: 1fr; } }
+</style>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech - Practical Reasoning TRY Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+
+  <a href="about.html">About</a>
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad</div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// QUESTIONS - Now include options for MCQs
+const questionsOriginal = [
+ 
+  {
+    "q":"Legal reasoning can best be conceived as ____.",
+    "options":["A method using laws to apply to situations","A method of applying moral principles","A method of denying antecedent issues","A method of assessing the weight of our actions"],
+    "answer":"A method using laws to apply to situations"
+  },
+  {
+    "q":"Reasoning by example means ____.",
+    "options":["Reasoning from case to case","Reasoning from situations","Reasoning from emotions","Reasoning from rules"],
+    "answer":"Reasoning from case to case"
+  },
+  {
+    "q":"Rationally and consistently justifying legal doctrines is called ____.",
+    "options":["Legal reasoning","Legal assessment","Rule reasoning","Rule enactment"],
+    "answer":"Legal reasoning"
+  },
+  {
+    "q":"The claim that we make immoral actions illegal is known as ____.",
+    "options":["Legal moralism","Legal reasoning","Moral law","Legal paternalism"],
+    "answer":"Legal moralism"
+  },
+  {
+    "q":"When laws are used to prevent a person from harming themselves, this is called ____.",
+    "options":["Legal paternalism","Permissible harm","Legal moralism","Offensive behaviour"],
+    "answer":"Legal paternalism"
+  },
+  {
+    "q":"The harm principle is intended to forbid actions that can cause harm to ____.",
+    "options":["Others","Society","Oneself","The majority"],
+    "answer":"Others"
+  },
+  {
+    "q":"When an old court decision is used as persuasive authority in a current case, it is called ____.",
+    "options":["Appeal to precedent","Appeal to authority","Appeal to people","Appeal to pity"],
+    "answer":"Appeal to precedent"
+  },
+  {
+    "q":"A theory is said to be prescriptive if it ____.",
+    "options":["Demands an ought","Is understandable","Is pragmatic","Is acceptable"],
+    "answer":"Demands an ought"
+  },
+  {
+    "q":"Laws are primarily meant to ____.",
+    "options":["Regulate behavior","Punish people","Make people happy","Be broken"],
+    "answer":"Regulate behavior"
+  },
+  {
+    "q":"Which of the following is considered a simple offensive behavior?",
+    "options":["Teasing","Burning a national flag","Demonstration and protest","Sneezing"],
+    "answer":"Teasing"
+  },
+  {
+    "q":"Justifying moral judgments is primarily about ____.",
+    "options":["Giving reasons for claims","Making decisions","Understanding issues","Accepting blames"],
+    "answer":"Giving reasons for claims"
+  },
+  {
+    "q":"What are norms?",
+    "options":["Societal conventions and rules","Facts of a society","Personal feelings","The dispositions of others"],
+    "answer":"Societal conventions and rules"
+  },
+  {
+    "q":"A personal influence or deliberation that is based on reason is known as ____.",
+    "options":["Practical reasoning","Inter-personal reasoning","External reasoning","Internal reasoning"],
+    "answer":"Practical reasoning"
+  },
+  {
+    "q":"Morality can also be conceived as ____.",
+    "options":["Rationally guiding human behavior","Behaving well","Accepting the rules of others","Acting to please society"],
+    "answer":"Rationally guiding human behavior"
+  },
+  {
+    "q":"Moral judgments that are based on personal dispositions are called ____.",
+    "options":["Subjective judgments","Objective judgments","Relative judgments","Absolutist judgments"],
+    "answer":"Subjective judgments"
+  },
+  {
+    "q":"Which of the following is NOT a law of moral reasoning?",
+    "options":["Inter-personal reasoning","Practical reasoning","Consequential reasoning","Theoretical reasoning"],
+    "answer":"Inter-personal reasoning"
+  },
+  {
+    "q":"Which of the following is NOT a characteristic of moral reasoning?",
+    "options":["Independent and self-evident dispositions","A systematic thought process","Making generalizations from rational deliberations","Theoretical foundations of problems"],
+    "answer":"Independent and self-evident dispositions"
+  },
+  {
+    "q":"When we are faced with a complex issue that demands a difficult decision, it is known as ____.",
+    "options":["A moral dilemma","A moral consideration","A moral thought process","A moral decision-making"],
+    "answer":"A moral dilemma"
+  },
+  {
+    "q":"Which of the following is NOT a foundation of morality?",
+    "options":["Personal","Religion","Culture","Rational"],
+    "answer":"Personal"
+  },
+  {
+    "q":"The basic conception of human nature is that ____.",
+    "options":["Humans have choice","Human conduct is rational","Humans are compassionate","Human actions are restricted"],
+    "answer":"Humans have choice"
+  },
+
+  {
+    "q":"The theory that examines the nature and appreciation of beauty and art is called ____.",
+    "options":["Aesthetics","Theory of beauty","Theory of art","Ecstatic theory"],
+    "answer":"Aesthetics"
+  },
+  {
+    "q":"Which of the following is NOT a means of aesthetic appreciation?",
+    "options":["Love","Taste","Sight","Feel"],
+    "answer":"Love"
+  },
+  {
+    "q":"The standard that prescribes rules for aesthetic application is known as ____.",
+    "options":["Normative aesthetics","Applied aesthetics","Rule aesthetics","Subjectivism"],
+    "answer":"Normative aesthetics"
+  },
+  {
+    "q":"When we assess the theoretical aspect of aesthetics, we are engaging in ____.",
+    "options":["Meta-aesthetics","Beauty theory","Normative aesthetics","Descriptive aesthetics"],
+    "answer":"Meta-aesthetics"
+  },
+  {
+    "q":"Anthropologists and historians are more interested in which aspect of aesthetics?",
+    "options":["Descriptive aesthetics","Applied aesthetics","Objective aesthetics","Absolute aesthetics"],
+    "answer":"Descriptive aesthetics"
+  },
+  {
+    "q":"The assertion that beauty exists outside the personal feelings and dispositions of an individual is known as ____.",
+    "options":["Objectivism","Relativism","Subjectivism","Absolutism"],
+    "answer":"Objectivism"
+  },
+  {
+    "q":"The statement 'Beauty lies in the eyes of the beholder' is a ____.",
+    "options":["Subjective assertion","Objective assertion","Relative assertion","Nihilist assertion"],
+    "answer":"Subjective assertion"
+  },
+  {
+    "q":"The assertion that there is no aesthetic principle that can override another is referred to as ____.",
+    "options":["Relativism","Imperative","Assertiveness","Absolutism"],
+    "answer":"Relativism"
+  },
+  {
+    "q":"Which of the following is NOT a principle of aesthetics about objects?",
+    "options":["If objects bring change","If objects teach truth","If objects are beautiful","If objects produce pleasure"],
+    "answer":"If objects bring change"
+  },
+  {
+    "q":"Aesthetic nihilism asserts that aesthetic statements are ____.",
+    "options":["Meaningless","Meaningful","Abstract","True"],
+    "answer":"Meaningless"
+  },
+
+  {
+    "q":"Aesthetics is a branch of Philosophy that examines theories of ____.",
+    "options":["Art and beauty","Logic and reason","Law and justice","Morality and ethics"],
+    "answer":"Art and beauty"
+  },
+  {
+    "q":"Aesthetics uses mediums such as ____ to appreciate art.",
+    "options":["Taste, sight, etc.","Legal codes","Only logic","Moral rules"],
+    "answer":"Taste, sight, etc."
+  },
+  {
+    "q":"Normative Aesthetics is concerned with ____.",
+    "options":["Creation and application of aesthetic standards","Applying aesthetic standards to specific cases","Describing aesthetic appreciation of a culture","Creating and assessing aesthetic theories"],
+    "answer":"Creation and application of aesthetic standards"
+  },
+  {
+    "q":"A musician developing standards for classifying music and assessing its aesthetic value is practicing ____.",
+    "options":["Normative Aesthetics","Meta-aesthetics","Applied Aesthetics","Descriptive Aesthetics"],
+    "answer":"Normative Aesthetics"
+  },
+  {
+    "q":"Meta-aesthetics is regarded as ____.",
+    "options":["The theoretical and abstract part of aesthetics","The application of standards to cases","Creating aesthetic rules","Describing cultural appreciation"],
+    "answer":"The theoretical and abstract part of aesthetics"
+  },
+  {
+    "q":"Descriptive Aesthetics involves ____.",
+    "options":["Describing the aesthetic appreciation of a culture, group, or person","Applying standards to specific cases","Creating aesthetic rules","Assessing aesthetic theories"],
+    "answer":"Describing the aesthetic appreciation of a culture, group, or person"
+  },
+  {
+    "q":"Applied Aesthetics involves ____.",
+    "options":["Applying aesthetic standards to specific cases and situations","Defining art","Creating aesthetic theories","Describing artistic styles"],
+    "answer":"Applying aesthetic standards to specific cases and situations"
+  },
+  {
+    "q":"The most basic aesthetic problem concerns ____.",
+    "options":["The nature of beauty","The nature of art","Objectivity versus subjectivity","Aesthetic nihilism"],
+    "answer":"The nature of beauty"
+  },
+  {
+    "q":"Why has an adequate definition of 'art' not seemed viable?",
+    "options":["The term is applied to a diversity of things","It only means sculpture","Philosophers agree on one meaning","It is not connected to beauty"],
+    "answer":"The term is applied to a diversity of things"
+  },
+  {
+    "q":"Who regarded beauty as an objective property of objects?",
+    "options":["Plato","David Hume","Anthropologists","Aesthetic nihilists"],
+    "answer":"Plato"
+  },
+  {
+    "q":"Who regarded beauty as a subjective matter, saying 'beauty is in the eye of the beholder'?",
+    "options":["David Hume","Objectivists","Plato","Absolutists"],
+    "answer":"David Hume"
+  },
+  {
+    "q":"Objectivism in aesthetics holds that aesthetic truth exists ____.",
+    "options":["Independent of individual feeling or thought","Only in one culture","Dependent on individual feeling","Only in art"],
+    "answer":"Independent of individual feeling or thought"
+  },
+  {
+    "q":"Absolutism claims that ____.",
+    "options":["There is one correct solution to every aesthetic problem","Aesthetic judgments depend on culture","Truth depends on the individual","Aesthetics is meaningless"],
+    "answer":"There is one correct solution to every aesthetic problem"
+  },
+  {
+    "q":"Aesthetic nihilism is the view that ____.",
+    "options":["Aesthetics is devoid of meaning; all aesthetic statements are false","Aesthetic judgment depends on the individual","Truth exists independently of people","Truth depends on culture"],
+    "answer":"Aesthetics is devoid of meaning; all aesthetic statements are false"
+  },
+  {
+    "q":"Which of the following is NOT an aesthetic principle for determining whether an object is aesthetically valuable?",
+    "options":["If they are legally compliant with statutes","If they are meaningful or teach us truths","If they have the capacity to convey values and beliefs central to their place of origin","If they have the capacity to produce pleasure in those who appreciate them"],
+    "answer":"If they are legally compliant with statutes"
+  },
+  {
+    "q":"According to the text, legal reasoning is the particular method of arguing whereby legal rules are applied to particular situations to ____.",
+    "options":["Prove their point","Create new laws","Ignore precedents","Avoid common ideas"],
+    "answer":"Prove their point"
+  },
+  {
+    "q":"The basic pattern of legal reasoning is by ____.",
+    "options":["Using examples or reasoning from case to case","Using emotions","Using divine revelation","Using only statutes"],
+    "answer":"Using examples or reasoning from case to case"
+  },
+  {
+    "q":"Legal reasoning shows the decisive role of ____.",
+    "options":["Common ideas of society and distinctions made by experts","Only expert distinctions","Political opinions","Religious doctrines only"],
+    "answer":"Common ideas of society and distinctions made by experts"
+  },
+  {
+    "q":"Legal reasoning is also conceived as the intellectual process by which ____.",
+    "options":["Judges reach conclusions in deciding cases","Lawyers draft documents","Citizens obey laws","Police enforce laws"],
+    "answer":"Judges reach conclusions in deciding cases"
+  },
+  {
+    "q":"Broadly, the reasoning used in making laws, administering laws, conducting trials, and drafting legal documents is called ____.",
+    "options":["Legal reasoning","Practical reasoning","Moral reasoning","Aesthetic reasoning"],
+    "answer":"Legal reasoning"
+  },
+  {
+    "q":"Methods of legal reasoning are ____.",
+    "options":["Not the same across societies","General and identical in all societies","Based only on revolution","Based only on theocracy"],
+    "answer":"Not the same across societies"
+  },
+  {
+    "q":"In a theocracy, legal reasoning may be justified based on ____.",
+    "options":["Divine revelations","Case law","Common ideas","The harm principle"],
+    "answer":"Divine revelations"
+  },
+  {
+    "q":"We ask for the justification of a law when it ____.",
+    "options":["Forbids us from doing what we want or requires what we do not want to do","Has no punishment","Allows us to do what we want","Is written clearly"],
+    "answer":"Forbids us from doing what we want or requires what we do not want to do"
+  },
+  {
+    "q":"Laws are primarily meant to ____.",
+    "options":["Regulate the behavior of members of society","Serve only lawyers","Create chaos","Promote immorality"],
+    "answer":"Regulate the behavior of members of society"
+  },
+  {
+    "q":"Legal moralism claims that the law should make any immoral action ____.",
+    "options":["Illegal as well","Legal","Relative","Subjective"],
+    "answer":"Illegal as well"
+  },
+  {
+    "q":"The Harm Principle forbids actions because they ____.",
+    "options":["Can cause harm to others","Cause harm to oneself","Are offensive","Are immoral"],
+    "answer":"Can cause harm to others"
+  },
+  {
+    "q":"Legal paternalism justifies laws if they prevent a person from ____.",
+    "options":["Doing harm to themselves","Harming others","Being offended","Being moral"],
+    "answer":"Doing harm to themselves"
+  },
+  {
+    "q":"Wearing seat belts and helmets are examples of laws based on ____.",
+    "options":["Legal paternalism","Legal moralism","The Harm Principle","The Offense Principle"],
+    "answer":"Legal paternalism"
+  },
+  {
+    "q":"The Offense Principle forbids actions because they are ____.",
+    "options":["Basically considered offensive","Harmful to others","Harmful to oneself","Immoral only"],
+    "answer":"Basically considered offensive"
+  },
+  {
+    "q":"Moral principles and positive laws are both ____.",
+    "options":["Prescriptive in nature","Descriptive","Optional","Religious"],
+    "answer":"Prescriptive in nature"
+  },
+  {
+    "q":"The main difference between legal and moral prescriptions is that legal prescriptions are ____.",
+    "options":["Backed by an authority and have stated punishment","Generalized sentiments","Without procedures","Not backed by authority"],
+    "answer":"Backed by an authority and have stated punishment"
+  },
+  {
+    "q":"Lying can be immoral but not illegal unless it is ____.",
+    "options":["Lying under oath","Lying to parents","Lying to a friend","Lying in public"],
+    "answer":"Lying under oath"
+  },
+  {
+    "q":"Moral principles appear to be ____.",
+    "options":["Generalized expressions of sentiments that some or most people have","Always lawful","Codified rules with procedures","Determined by judges"],
+    "answer":"Generalized expressions of sentiments that some or most people have"
+  },
+  {
+    "q":"The word 'moral' was derived from the Latin 'mores', which refers to ____.",
+    "options":["Social behaviours or habits","Political systems","Religious rites","Legal codes"],
+    "answer":"Social behaviours or habits"
+  },
+  {
+    "q":"The word 'ethics' comes from the Greek 'ethos', meaning ____.",
+    "options":["Character","Society","Law","Punishment"],
+    "answer":"Character"
+  },
+  {
+    "q":"Morality is conceived as an effort to guide one's conduct by ____.",
+    "options":["Reason","Society alone","Emotion","Punishment"],
+    "answer":"Reason"
+  },
+  {
+    "q":"The statement 'Man is what he eats' means ____.",
+    "options":["We are what our society has given us","Diet determines morality","Food laws are moral laws","Morality is biological"],
+    "answer":"We are what our society has given us"
+  },
+  {
+    "q":"A rational foundation of morality means morality is derived from ____.",
+    "options":["A well thought-out process or rational assessment","Religious grounds","Legal codes","Cultural norms"],
+    "answer":"A well thought-out process or rational assessment"
+  },
+  {
+    "q":"A religious foundation of morality means actions are right or wrong based on ____.",
+    "options":["Religious grounds, a pastor, an Imam, or a Supreme Being","Reason only","Common sense","Cultural sanctions"],
+    "answer":"Religious grounds, a pastor, an Imam, or a Supreme Being"
+  },
+  {
+    "q":"A cultural foundation of morality means norms are ____.",
+    "options":["Culturally based and peculiar to each ethnic group or tribe","Universal","Based on reason alone","The same everywhere"],
+    "answer":"Culturally based and peculiar to each ethnic group or tribe"
+  },
+  {
+    "q":"In the cutlass thought experiment, not returning the cutlass to mad Kofi Koo relates to ____.",
+    "options":["Moral reasoning and consulting reason","Legal reasoning","Religious reasoning","Aesthetic reasoning"],
+    "answer":"Moral reasoning and consulting reason"
+  },
+  {
+    "q":"Moral reasoning establishes that morality is a matter of ____.",
+    "options":["Consulting reason","Consulting society only","Consulting emotion","Consulting law only"],
+    "answer":"Consulting reason"
+  },
+  {
+    "q":"Which of the following is NOT a characteristic of moral reasoning?",
+    "options":["Using examples from case law","Reflective argument","Forming new beliefs and intentions","Unconscious and conscious moral intuitions"],
+    "answer":"Using examples from case law"
+  },
+  {
+    "q":"Internal reasoning occurs when moral agents ____.",
+    "options":["Think about something by themselves through personal deliberation","Modify plans and intentions","Bargain with others","Modify beliefs through declarative sentences"],
+    "answer":"Think about something by themselves through personal deliberation"
+  },
+  {
+    "q":"Subjectivism holds that moral judgments are based on ____.",
+    "options":["Feelings, dispositions, and personal judgments of the individual","Universal truths outside human thought","Legal codes","Approval of a particular group or society"],
+    "answer":"Feelings, dispositions, and personal judgments of the individual"
+  }
+
+
+
+
+];
+
+let questions = [];
+let userAnswers = [];
+let results = [];
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+    let disabled = quizSubmitted ? "disabled" : "";
+    let optionsHtml = questions[i].options.map(opt =>
+      `<label>
+         <input type="radio" name="q${i}" value="${opt}" ${userAnswers[i]===opt?"checked":""} ${disabled} 
+           onclick="saveAnswer(${i},'${opt}')"> ${opt}
+       </label><br>`
+    ).join("");
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        ${optionsHtml}
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answer : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+
+  checkIfAllAnswered();
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value;
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct = userAnswers[i] === questions[i].answer;
+    results[i] = correct;
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage();
+}
+</script>
+
+</body>
+</html>

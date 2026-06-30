@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychological and Related Fallacies | IQ Tech</title>
+
+<style>
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Body */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  width: 100%;
+  background: #003366;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 10px;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: #0055aa;
+  padding: 12px;
+  width: 100%;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffd700;
+}
+
+/* Page layout */
+.page {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  align-items: flex-start;
+}
+
+/* Side Ads */
+.ad-side {
+  width: 160px;
+  background: #ddd;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 10px;
+  min-height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Quiz Container */
+.container {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  padding: 40px;
+  transition: 0.3s ease;
+}
+
+/* Inline Ads */
+.ad-inline {
+  margin: 20px 0;
+  background: #ccc;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+/* Quiz Setup Inputs */
+.setup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.setup input {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.setup input:focus {
+  outline: none;
+  border-color: #1e3c72;
+  box-shadow: 0 0 10px rgba(30,60,114,0.3);
+}
+
+/* Buttons */
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.start-btn {
+  width: 100%;
+  background: #1e3c72;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.start-btn:hover {
+  background: #2a5298;
+  transform: translateY(-2px);
+}
+
+/* Navigation Buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.nav-buttons button {
+  background: #2a5298;
+  color: white;
+  flex: 1;
+}
+
+.nav-buttons button:hover {
+  background: #1e3c72;
+}
+
+/* Submit Quiz */
+#submitAll {
+  display: none;
+  width: 100%;
+  margin-top: 20px;
+  background: #28a745;
+  color: white;
+}
+
+#submitAll:hover {
+  background: #1f7d36;
+}
+
+/* Timer */
+.timer {
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 20px 0;
+  color: #c0392b;
+}
+
+/* Question Box */
+.question-box {
+  background: #f8f9fb;
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.question-box p {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.feedback {
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+
+#scoreBox {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #eafaf1;
+  border-left: 6px solid #28a745;
+  font-weight: bold;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Bottom Ad */
+.ad-bottom {
+  width: 100%;
+  background: #ccc;
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .ad-side { display: none; }
+  .setup { grid-template-columns: 1fr; }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech - Psychological and Related Fallacies  Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad
+
+    </div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// Original quiz JS goes here (all your previous quiz logic remains unchanged
+// QUESTIONS
+const questionsOriginal = [
+  
+  {q:"The SRC president took the best decision by calling for a boycott of lectures. You have to support his actions, otherwise people will take you for a coward and your life will be miserable. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"The Durban Declaration on HIV/AIDS was signed by 5000 medical professionals. Therefore, it is obvious that HIV causes AIDS in Africa. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"Ghana needs a suitable political and social environment to attract foreign investment. This must be true because the USAID representative said it, and he was a former director of AT&T. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"The government's new economic policy cannot be worth anything because it was criticized by the head of the Christian Council during his sermon. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"HIV/AIDS is a terrible disease. How can you deny the truth when so many poor AIDS orphans suffer because of it? What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"During the strike period, I bought fried rice from a local market and it was not wholesome. Therefore, all caterers in that market are not trustworthy. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"Only one person in my extended family household in Mirigu-Nabango has a radio. Therefore, news about NHIS registration will not reach people in many non-urban communities. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"The NPP will declare our own election results. The IGP cannot stop us. Whether you are the Electoral Commission, security officer, polling agent, or chief, you cannot stop us. What fallacy is committed?", answers:["Appeal to Force"]},
+
+{q:"A person argues that leaders should ignore problems like war and climate change because they have other issues to handle first. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"A speaker says people should support a decision because refusing to support it will make others see them as weak and unsuccessful. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"A famous businessman says a new economic plan is correct, so everyone should accept it without examining the evidence. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"A politician asks citizens to support a policy because thousands of poor children will suffer if they do not. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"A student says a lecturer's argument must be correct because the lecturer has many academic degrees. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"A person threatens others that they will lose their jobs if they disagree with his opinion. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"Someone argues that a product is bad because one person had a bad experience using it. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"A person says a government decision is wrong because a religious leader criticized it. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"A person asks others to accept an argument because refusing would hurt innocent people emotionally. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"A speaker says nobody can challenge his decision because he has powerful supporters who will punish opponents. What fallacy is committed?", answers:["Appeal to Force"]},
+
+{q:"A person concludes that all members of a group are dishonest because one member behaved badly. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"A person says an argument is true because an important public figure supports it, without providing evidence. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+
+{q:"Riley says, 'My new hairstyle is the very best; I spent a lot of money on it, you know!' What fallacy is committed?", answers:["Appeal to Wealth"]},
+
+{q:"Kofi throws the ball. So, the ball is thrown by Kofi. What fallacy is committed?", answers:["No Fallacy"]},
+
+{q:"Accept my argument, otherwise, I'll beat you up! What fallacy is committed?", answers:["Appeal to Force"]},
+
+{q:"An arguer misrepresents an opponent's argument and then attacks the weaker version. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"I know my kidnapped child will come home. I have no evidence that she will not come back to me. So, she will surely come back. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"Since education leads to intelligence, it follows that without education, one cannot be intelligent. What fallacy is committed?", answers:["False Cause"]},
+
+{q:"The government of Ghana gives you money, so you are rich. What fallacy is committed?", answers:["False Cause"]},
+
+{q:"Child abuse ought not to be condoned because it is dehumanizing. What fallacy is committed?", answers:["No Fallacy"]},
+
+{q:"She may be a qualified candidate, but her skirts are too short, so I won't vote for her. What fallacy is committed?", answers:["Ad Hominem"]},
+
+{q:"If we let this child bring the permission slip late, there is no reason to ever set a deadline for anything again. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"A student says some of Donald Trump's positions have merit. The professor responds that the student supports racism. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"When your mom gets your phone bill and you start talking about how hard your English class is instead of the bill, what fallacy is committed?", answers:["Red Herring"]},
+
+{q:"Sarah has four male friends who dislike Hillary Clinton. She concludes all men dislike Hillary Clinton. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"Why should they have more? I got nothing from the state and look at what I had to give up to pay for my studies! What fallacy is committed?", answers:["Appeal to Anger"]},
+
+{q:"The Bible says God exists. Since the Bible is God's word, everything in it must be true. What fallacy is committed?", answers:["Circular Reasoning"]},
+
+{q:"I can't stand the neighbor's new dog. It barks all day. We need to sign a petition for them to move away. What fallacy is committed?", answers:["Personal Attack"]},
+
+{q:"You should not find the defendant guilty because it would break his poor mother's heart. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"The human soul is immortal because all learned men agree that anything not coming from matter is incorruptible. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"If we want a pet, then we can either get a cat or a dog. What fallacy is committed?", answers:["False Dilemma"]},
+
+{q:"An advertisement says if you don't buy a certain toothpaste, you will get cavities, gum disease, and lose all your teeth. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"A media celebrity with no medical expertise endorses an extreme diet. What fallacy is committed?", answers:["False Authority"]},
+
+{q:"Kofi argues for raising taxes because more revenue is needed to support programs. What fallacy is committed?", answers:["No Fallacy"]},
+
+{q:"Ama says more company budget should go to customer support. Kofi replies that the company will go bankrupt if they do that. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"A parliamentarian is told that if she does not support a tax reform bill, her chances of re-election will be low. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+
+{q:"I have invested most of my life savings on your education. You should not bring any form of regret to this family, otherwise I will disown you. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"We will borrow money because everybody borrows money. The United States of America is one of the biggest borrowers in the world. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"Someone who experienced miscarriage says a fetus is a baby because they personally experienced losing one. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"Since Abena says she will never vote in this country, it implies that she would not mind if democracy collapses. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"The first two people I saw at the East Gate were unfashionable. Therefore, all University of Cape Coast students are not fashionable. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"When asked about a sexual harassment scandal, a senator reminds the public about his contributions to community development. What fallacy is committed?", answers:["Red Herring"]},
+
+{q:"Anyone who preaches revolution has a vision of the future because without a vision they could not preach revolution. What fallacy is committed?", answers:["Circular Reasoning"]},
+
+{q:"If we do not persuade people to buy iPhones, communication will become chaotic and we will return to old communication methods. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"Man is the only intelligent animal. Since women are not men, women are not intelligent. What fallacy is committed?", answers:["False Dilemma"]},
+
+{q:"My father and mother have been speeding since I was young and have never had an accident. Therefore, speeding does not cause accidents. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"I cannot stand my neighbor's dog barking all day. We need to sign a petition for them to move away. What fallacy is committed?", answers:["Personal Attack"]},
+
+{q:"You should not find the defendant guilty because it would break his mother's heart. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"The human soul is immortal because all learned men agree that it is incorruptible. What fallacy is committed?", answers:["Appeal to Authority"]},
+
+{q:"If we want a pet, we can either get a cat or a dog. What fallacy is committed?", answers:["False Dilemma"]},
+
+{q:"If you don't buy this toothpaste, you will get cavities and lose your teeth. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"A celebrity's fame alone means they are qualified to give medical advice. What fallacy is committed?", answers:["False Authority"]},
+
+{q:"It is hard to take your claims seriously because you spend your days playing video games. What fallacy is committed?", answers:["Ad Hominem"]},
+
+{q:"Kofi argues for raising taxes because more revenue is needed to support programs. What fallacy is committed?", answers:["No Fallacy"]},
+
+{q:"Ama suggests increasing customer support budget. Kofi says they will go bankrupt if they do that. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"A parliamentarian is threatened that refusing to support a tax bill will reduce her chances of re-election. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"A mother tells her daughter to stop smoking. The daughter replies, 'Why should I listen to you? You started smoking at 16.' What fallacy is committed?", answers:["Tu Quoque"]},
+
+{q:"Asamoah Gyan takes Peak Milk; therefore, you will love it too. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"Quoting an opponent's words out of context is a case of what fallacy?", answers:["Straw Man"]},
+
+{q:"You always win these arguments. Can't you let me win just once? What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"If Argentina wins the World Cup, Messi is happy. Messi is happy. Therefore, Argentina wins the World Cup. What fallacy is committed?", answers:["Affirming the Consequent"]},
+
+{q:"Kofi is an honest man; he told me himself, and an honest man like Kofi would not lie. What fallacy is committed?", answers:["Circular Reasoning"]},
+
+{q:"Yes, I bought a TV without your permission, but look at the trip I have already planned. What fallacy is committed?", answers:["Red Herring"]},
+
+{q:"If we legalize marijuana, more people will try heroin. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"Every person is wholly good or wholly evil. What fallacy is committed?", answers:["False Dilemma"]},
+
+{q:"How can you think humans evolved from monkeys? Does my mother look like a monkey to you? What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"A doctor confirms Akua's health complaint and says the cause of her sleeplessness is insomnia. What fallacy is committed?", answers:["Circular Reasoning"]},
+
+{q:"Rich people support reducing income taxes because they are affected by taxes. Their support shows greed. What fallacy is committed?", answers:["Ad Hominem"]},
+
+{q:"Your refusal to buy the product is an indication that I should doubt your decision. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"A woman advises children but is criticized because she has no children of her own. What fallacy is committed?", answers:["Personal Attack"]},
+
+{q:"Dear Kofi, send me the money or it proves that you do not love me. What fallacy is committed?", answers:["False Dilemma"]},
+
+{q:"Whenever you have diarrhea, call the Critical Thinking lecturer for prescription because he is an expert. What fallacy is committed?", answers:["False Authority"]},
+
+{q:"Students request study areas. Someone argues that next they will demand examination questions and marking rights. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"I met 10 science students who had no time to iron their clothes. Therefore, all science students do not iron their clothes. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"Give Mr. Tofi the job because his dressing shows that he is suffering. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"The majority is always right, my dear. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"Mrs. Akenny says she would kill anyone who harms her children. Therefore, she has no problem with serial killing. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"Voting for Adamma is the best decision because without her the nation will collapse economically and people will lose jobs. What fallacy is committed?", answers:["Appeal to Fear"]},
+
+{q:"After waiting one month for an email after a job interview, I am sure I was unsuccessful. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"One African-American citizen acquired a white collar job after national service. Therefore, many African-Americans will get similar jobs. What fallacy is committed?", answers:["Misplaced Vividness"]},
+
+{q:"A student asks a professor to consider his difficult situation because his grades were poor and his parents expect much. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"Every iPhone user is going crazy over AirPods, so you should buy the new AirPods Pro. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"If you allow your wife to choose the movie, she will eventually control your whole life. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"Since you cannot contradict my position, I still believe Android phones sell faster than iPhones. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"My father smoked four packs of cigarettes daily and lived until 69. Therefore, smoking is not bad for you. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"Everyone believes the defendant killed her husband, and many people cannot be wrong. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"If we give in every time our baby cries, he will always use crying to get what he wants and may end up in prison. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"Feathers are light. What is light cannot be dark. Therefore, feathers cannot be dark. What fallacy is committed?", answers:["Equivocation"]},
+
+{q:"She did not say I could not borrow her car, so I assumed I could use it. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"The Book of Genesis is true because Moses wrote it. Moses wrote the truth because he was inspired by God, and we know he was inspired because Genesis says so. What fallacy is committed?", answers:["Circular Reasoning"]},
+
+{q:"Someone changes a discussion about homosexual marriage into an argument about taxes on married people. What fallacy is committed?", answers:["Red Herring"]},
+
+{q:"A mother tells her child to go to bed, and the child talks about being hungry and needing the bathroom. What fallacy is committed?", answers:["Red Herring"]},
+
+{q:"Abena says friends should not be rude to a new girl. Jenna says Abena wants to abandon her old friends. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"A student says the school is a dumping site after 30 students failed his first class test. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+{q:"Everybody believes money is better than love, so you should believe it too. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"Lecturers request attendance books. A student argues they will next demand laptops and projectors. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"A doctor spends a year examining different body parts and concludes sleeplessness is insomnia. What fallacy is committed?", answers:["Circular Reasoning"]},
+
+{q:"Pastor Kotodwe argues government should stop interfering with business. Someone says he wants to remove government completely. What fallacy is committed?", answers:["Straw Man"]},
+
+{q:"Koo Pendrive gives Adwoa Tofiakwa a ring, so they are engaged. What fallacy is committed?", answers:["False Cause"]},
+
+{q:"An SRC presidential candidate attacks his opponent's hygiene instead of discussing policies. What fallacy is committed?", answers:["Personal Attack"]},
+
+{q:"Adonko sees a picture of a girl in Alomo's locker and concludes Alomo broke the rules. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"Dear Akosua, it is either you love me or you hate me. What fallacy is committed?", answers:["False Dilemma"]},
+
+{q:"A person says a doctor cannot be trusted because he is overweight. What fallacy is committed?", answers:["Ad Hominem"]},
+
+{q:"You cannot prove there is no minor universe of our own, so there must be one. What fallacy is committed?", answers:["Appeal to Ignorance"]},
+
+{q:"A boss recommends someone for promotion because the person needs money to support family. What fallacy is committed?", answers:["Appeal to Pity"]},
+
+{q:"Stopping college tuition increases is necessary because soon one semester may cost more than a house. What fallacy is committed?", answers:["Slippery Slope"]},
+
+{q:"Everyone believes the defendant killed her husband, and many people cannot be wrong. What fallacy is committed?", answers:["Appeal to Popularity"]},
+
+{q:"If you reject the idea that the Sun orbits the Earth, you will be excommunicated from the church. What fallacy is committed?", answers:["Appeal to Force"]},
+
+{q:"Kevin's grandparents cannot use computers, so Kevin thinks all older people are computer illiterate. What fallacy is committed?", answers:["Hasty Generalization"]},
+
+
+
+
+
+];
+
+let questions = [];
+let userAnswers = [];
+let results = []; // stores correct/incorrect
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+
+    let disabled = quizSubmitted ? "disabled" : "";
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        <input type="text"
+          value="${userAnswers[i]}"
+          ${disabled}
+          oninput="saveAnswer(${i}, this.value)">
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answers.join(" / ") : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value.trim();
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// NORMALIZE
+function normalize(text){
+  return text.toUpperCase().replace(/\s+/g,"");
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct=questions[i].answers
+      .some(ans=>normalize(ans)===normalize(userAnswers[i]));
+
+    results[i] = correct;
+
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage(); // reload page to show feedback properly
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argument Quiz | IQ Tech</title>
+
+<style>
+/* (Same CSS as before, only minor tweaks for MCQs) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+header { width: 100%; background: #003366; color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+nav { display: flex; justify-content: center; align-items: center; gap: 30px; background: #0055aa; padding: 12px; width: 100%; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+nav a:hover { color: #ffd700; }
+.page { display: flex; justify-content: center; gap: 20px; width: 100%; max-width: 1200px; align-items: flex-start; }
+.ad-side { width: 160px; background: #ddd; text-align: center; padding: 10px; font-weight: bold; border-radius: 10px; min-height: 300px; display: flex; justify-content: center; align-items: center; }
+.container { flex: 1; max-width: 900px; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); padding: 40px; transition: 0.3s ease; }
+.ad-inline { margin: 20px 0; background: #ccc; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; }
+.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.setup input { padding: 14px; border-radius: 12px; border: 1px solid #ddd; font-size: 15px; transition: 0.3s; }
+.setup input:focus { outline: none; border-color: #1e3c72; box-shadow: 0 0 10px rgba(30,60,114,0.3); }
+button { padding: 14px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.3s ease; }
+.start-btn { width: 100%; background: #1e3c72; color: white; margin-bottom: 15px; }
+.start-btn:hover { background: #2a5298; transform: translateY(-2px); }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+.nav-buttons button { background: #2a5298; color: white; flex: 1; }
+.nav-buttons button:hover { background: #1e3c72; }
+#submitAll { display: none; width: 100%; margin-top: 20px; background: #28a745; color: white; }
+#submitAll:hover { background: #1f7d36; }
+.timer { text-align: center; font-weight: bold; font-size: 18px; margin: 20px 0; color: #c0392b; }
+.question-box { background: #f8f9fb; padding: 18px; border-radius: 18px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.question-box p { margin-bottom: 8px; font-weight: 500; }
+.feedback { margin-top: 6px; font-weight: bold; }
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+#scoreBox { margin-top: 20px; padding: 15px; border-radius: 15px; background: #eafaf1; border-left: 6px solid #28a745; font-weight: bold; text-align: center; font-size: 18px; }
+.ad-bottom { width: 100%; background: #ccc; text-align: center; padding: 15px; font-weight: bold; border-radius: 8px; margin-top: 20px; }
+@media(max-width:900px){ .ad-side { display: none; } .setup { grid-template-columns: 1fr; } }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech - Argument Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+  <a href="about.html">About</a>
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad</div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// QUESTIONS - Now include options for MCQs
+const questionsOriginal = [
+  {
+    "q":"All dogs are four-legged. My pet Mia is a dog. Therefore, my pet Mia is four-legged. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Charlie is a chimpanzee. Charlie likes bananas. But Charlie's favourite food is banku with okro stew. This set of sentences is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Fanta is a snail. The fastest it can travel is a centimetre per minute. So, a metre takes it well over an hour, even when it is in a hurry. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Fanta is shy. This is because she is a giraffe, and all giraffes are shy. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The picture will be exhibited at the Expo Gallery. If the picture is by Amos Photos it will be exhibited at the Expo Gallery, and the picture is by Amos Photos. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Kwabena is friendlier than Abena. He is a spider and she is a snake, and spiders are much friendlier than snakes. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Fanta the hippopotamus loves water. He likes orange juice even more, especially on Sundays. This set of sentences is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"I ate because I was hungry. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"He must be home. His car is in the garage. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"I'm trading in my Hyundai Safari for a Toyota Corolla because Toyota Corollas are more reliable and get better gas mileage. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"If Christmas is on a Friday, the day after Christmas must be a Saturday. This set of sentences is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Dinosaurs became extinct sixty-five million years ago, probably as a result of dramatic global cooling caused by a large asteroid. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Dogs make better pets than cats because they are more intelligent and obedient. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"According to Bill James, Stan Musial was a better all-around baseball player than Ted Williams because Musial was a better fielder and base-runner. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The rich and famous tend not to be happy, well-adjusted personalities. Look at Britney Spears. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"I stayed home from school because I was sick. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The Cascade mountain range contains many majestic peaks. Mt. Rainier and Mt. Hood, for instance, are both more than ten thousand feet high. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"You should tidy up after yourself since nobody likes to use this room after you. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The room is messy because Fanta was in here earlier, and he is a messy person. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Fanta thinks the Ghana Cedi is undervalued, so the Ghana Cedi is undervalued. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Is the dollar over-valued? This is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Isn't it obvious that the dollar is over-valued? This is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Fanta thinks the dollar is over-valued. This is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Eat your greens! This is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Students should not have to pay any fees for tertiary education. A well-educated population benefits the country and the country should be prepared to pay for those benefits. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"In order to think critically about a particular subject you need to have enough knowledge about that subject. This statement is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"In order to think critically about a particular subject you need to have enough knowledge about that subject. So you should look for deficiencies in your beliefs. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Studying critical thinking can help you clarify your thinking and make better choices in belief and action. Everyone should study critical thinking. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"If you put effort into your studies and apply the material to other courses, then a critical thinking course can help improve your academic skills. This set of sentences is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Doing one critical thinking course will not automatically make you think any better. This statement is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Morality is culturally relative, so female circumcision is okay and we should not criticize it. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"I'm late because there was an unexpected traffic jam that I couldn't avoid. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"I am in a traffic jam, so I'm probably going to be late. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"He's been on crutches since he was injured in the accident. This set of sentences is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"The biscuit tin is empty because the children ate all the biscuits. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"If the children ate all the biscuits, the biscuit tin will be empty. The children ate all the biscuits, so the biscuit tin is empty. This set of sentences is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"One's aspirations in life increase when one reads Critical Thinking and Practical Reasoning. This statement is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"A passage that presents reasons to support a conclusion is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"A passage that merely describes a situation without supporting a conclusion is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"A conclusion followed by evidence or reasons is generally classified as ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The sun rises in the east and sets in the west. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Since all mammals are warm-blooded and whales are mammals, whales are warm-blooded. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The library opens at 8:00 a.m. and closes at 6:00 p.m. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Because it rained all night, the roads are wet this morning. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Kofi enjoys football. He also likes basketball and volleyball. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Every student who studies hard passes the examination. Ama studied hard. Therefore, Ama passed the examination. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The classroom has 40 desks and two whiteboards. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"If the power is off, the lights cannot work. The lights are off, so the power is probably off. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The children played football after school and returned home before sunset. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"The roads are slippery because it has been raining continuously since morning. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Abena bought a new laptop yesterday. It is silver in colour. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"No birds are mammals. An eagle is a bird. Therefore, an eagle is not a mammal. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The meeting begins at 10:00 a.m. Refreshments will be served afterward. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"If you exercise regularly, you are likely to stay healthy. Kwesi exercises regularly. Therefore, Kwesi is likely to stay healthy. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The flowers in the garden are blooming beautifully this season. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"The examination was postponed because the examination papers had not arrived. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The restaurant serves local dishes as well as continental meals. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  },
+  {
+    "q":"Every square is a rectangle. This figure is a square. Therefore, this figure is a rectangle. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"The bus arrived late because of heavy traffic on the highway. This passage is ____.",
+    "options":["an argument","not an argument"],
+    "answer":"an argument"
+  },
+  {
+    "q":"Akosua enjoys reading novels, listening to music, and watching movies during weekends. This passage is ____.",
+    "options":["not an argument","an argument"],
+    "answer":"not an argument"
+  }
+
+
+
+
+
+];
+
+let questions = [];
+let userAnswers = [];
+let results = [];
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+    let disabled = quizSubmitted ? "disabled" : "";
+    let optionsHtml = questions[i].options.map(opt =>
+      `<label>
+         <input type="radio" name="q${i}" value="${opt}" ${userAnswers[i]===opt?"checked":""} ${disabled} 
+           onclick="saveAnswer(${i},'${opt}')"> ${opt}
+       </label><br>`
+    ).join("");
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        ${optionsHtml}
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answer : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+
+  checkIfAllAnswered();
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value;
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct = userAnswers[i] === questions[i].answer;
+    results[i] = correct;
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage();
+}
+</script>
+
+</body>
+</html>

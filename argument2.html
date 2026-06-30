@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argument Quiz | IQ Tech</title>
+
+<style>
+/* (Same CSS as before, only minor tweaks for MCQs) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+header { width: 100%; background: #003366; color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+nav { display: flex; justify-content: center; align-items: center; gap: 30px; background: #0055aa; padding: 12px; width: 100%; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+nav a:hover { color: #ffd700; }
+.page { display: flex; justify-content: center; gap: 20px; width: 100%; max-width: 1200px; align-items: flex-start; }
+.ad-side { width: 160px; background: #ddd; text-align: center; padding: 10px; font-weight: bold; border-radius: 10px; min-height: 300px; display: flex; justify-content: center; align-items: center; }
+.container { flex: 1; max-width: 900px; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); padding: 40px; transition: 0.3s ease; }
+.ad-inline { margin: 20px 0; background: #ccc; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; }
+.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.setup input { padding: 14px; border-radius: 12px; border: 1px solid #ddd; font-size: 15px; transition: 0.3s; }
+.setup input:focus { outline: none; border-color: #1e3c72; box-shadow: 0 0 10px rgba(30,60,114,0.3); }
+button { padding: 14px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.3s ease; }
+.start-btn { width: 100%; background: #1e3c72; color: white; margin-bottom: 15px; }
+.start-btn:hover { background: #2a5298; transform: translateY(-2px); }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+.nav-buttons button { background: #2a5298; color: white; flex: 1; }
+.nav-buttons button:hover { background: #1e3c72; }
+#submitAll { display: none; width: 100%; margin-top: 20px; background: #28a745; color: white; }
+#submitAll:hover { background: #1f7d36; }
+.timer { text-align: center; font-weight: bold; font-size: 18px; margin: 20px 0; color: #c0392b; }
+.question-box { background: #f8f9fb; padding: 18px; border-radius: 18px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.question-box p { margin-bottom: 8px; font-weight: 500; }
+.feedback { margin-top: 6px; font-weight: bold; }
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+#scoreBox { margin-top: 20px; padding: 15px; border-radius: 15px; background: #eafaf1; border-left: 6px solid #28a745; font-weight: bold; text-align: center; font-size: 18px; }
+.ad-bottom { width: 100%; background: #ccc; text-align: center; padding: 15px; font-weight: bold; border-radius: 8px; margin-top: 20px; }
+@media(max-width:900px){ .ad-side { display: none; } .setup { grid-template-columns: 1fr; } }
+</style>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech - Argument TRY Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+
+  <a href="about.html">About</a>
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad</div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// QUESTIONS - Now include options for MCQs
+const questionsOriginal = [
+ 
+  {
+    "q":"The plaque on the Leaning Tower of Pisa says that Galileo performed experiments there with falling objects. It must be the case that Galileo did indeed perform those experiments there. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"The rainfall in the Western Region of Ghana has been more than fifteen inches every year for the past thirty years. Therefore, the rainfall next year will probably be more than fifteen inches. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"No e-mail messages are eloquent creations. Some love letters are eloquent creations. Therefore, some love letters are not e-mail messages. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"Paying off terrorists in exchange for hostages is not a wise policy, since such action will only lead them to take more hostages in the future. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"The longer a pendulum is, the longer it takes to swing. Therefore, when the pendulum of a clock is lengthened, the clock slows down. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+
+  {
+    "q":"Since most Chinese are kind and Ama is Chinese, Ama is probably kind. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"The sign post reads 'SILENCE, EXAMS ONGOING.' Therefore, there are indeed exams ongoing. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"All presidents in Ghana so far have been kind. Therefore, the next Ghanaian president will be kind. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Few Americans love fufu. Since Lanny is an American, she probably likes fufu. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"45% of dogs have ticks. Therefore, all dogs have ticks. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+
+  {
+    "q":"No students are brilliant. Kwame is a student. Therefore, Kwame is not brilliant. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"If fuel prices increase, then lorry fares increase. Fuel prices have increased. Therefore, lorry fares will increase. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"Ama is the sister of Abena and Abena is the sister of Kofi. Therefore, Kofi is the brother of Ama. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Given that the clouds form, it will rain. It has rained. Therefore, the clouds formed. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"All women are caring. Ama is not a woman. Therefore, Ama is not caring. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+
+  {
+    "q":"Kofi is under 18 today. No one under 18 can vote in Ghana today. Therefore, Kofi cannot vote in Ghana today. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"Killer whales are mammals since all whales are mammals and killer whales are whales. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"All cats are pink. My cat Jingo is a cat. Therefore, my cat Jingo is pink. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"20 is a multiple of 5. All multiples of 10 are multiples of 5, and 20 is a multiple of 10. Therefore, 20 is a multiple of 5. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"Kofi owns either a Toyota or a Honda. He owns a Honda. Therefore, he does not own a Toyota. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"Farmers are not happy because if it rains, farmers are happy, but it does not rain. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"Either I read Logic or I read Mathematics. I read Logic. Hence, I do not read Mathematics. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"2 + 2 is 5, provided that 3 + 7 is 9. 2 + 2 is not 5. Therefore, 3 + 7 is not 9. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"70% of humans think animals have rights. Pat is human. Therefore, Pat probably thinks animals have rights. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"5% of students who read Critical Thinking have become political leaders. Therefore, you are not far from becoming a political leader. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"19 + 18 = 37, provided that 17 − 9 = 8 and 16 + 17 = 33. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"I drank coffee this morning. Therefore, I drank something this morning. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"All cows are mammals. All mammals are carnivores. Therefore, all cows are carnivores. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"Kofi got married on May 4, 2014. He has not been divorced and is not a widower. Therefore, Kofi is not a bachelor. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"Humans are the only species that feel pain. Animals are not human. Therefore, animals cannot feel pain. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All leopards with lungs are carnivores. Therefore, all leopards are carnivores. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Abura is a town in Cape Coast and Cape Coast is part of Kasoa. Therefore, Abura is a town in Kasoa. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Either I study hard or I fail my examination. I fail my examination. Therefore, I did not study hard. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Higher inflation leads to a high cost of living. The cost of living is high now. Therefore, inflation is high now. This argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"If you can't beat them, join them. You won't join them. Therefore, you can beat them. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"This figure is a Euclidean triangle. Therefore, the sum of its angles equals two right angles. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"By accident, Ama baked her brownies two hours longer than she should have. Therefore, they have probably been ruined. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"Since Phyllis is the cousin of Denise, and Denise is the cousin of Harriet, it follows that Harriet is the cousin of Phyllis. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"The picnic scheduled for tomorrow will most likely be cancelled because it has been raining for six days straight. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"John loves Nancy and Nancy loves Peter. Therefore, John loves Peter. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Kwabena has 500 books. Kofi takes 400 books to sell. Kwabena buys 10 more books. Therefore, Kwabena has 110 books left. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"All philosophers are critical thinkers because all critical thinkers are logicians and all logicians are philosophers. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"The reverend of a renowned church told me that in the next two weeks my lung cancer will be gone. Therefore, I am sure I will recover. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"If he gets married, then he will be happy. He is married. Therefore, he is happy. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"Most of the time Renard goes to watch Manchester United, they win. Therefore, if Renard watches tomorrow's match, Manchester United will probably win. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Since Ama is the sister of Abena and Abena is the sister of Kofi, it follows that Kofi is the brother of Ama. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Given that the clouds form, it will rain. It has rained. Therefore, the clouds formed. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"No students are brilliant. Kwame is a student. Therefore, Kwame is not brilliant. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"If fuel prices increase, then lorry fares increase. Fuel prices have increased. Therefore, lorry fares will also increase. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"All women are caring. Ama is not a woman. Therefore, Ama is not caring. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Most Chinese are kind. Ama is Chinese. Therefore, Ama is probably kind. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"The sign reads 'SILENCE, EXAMS ONGOING.' Therefore, exams are indeed ongoing. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"All presidents in Ghana so far have been kind. Therefore, the next Ghanaian president will be kind. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Few Americans love fufu. Lanny is an American. Therefore, Lanny probably likes fufu. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"45% of dogs have ticks. Therefore, all dogs have ticks. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"Since Christmas is always on Sunday, it follows that the day after Christmas is always Monday. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"After taking alcohol, Thomas saw a flying horse. Since Thomas always tells the truth, a flying horse must have landed. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"Since x + y = 10 and x = 7, it follows that y = 4. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Statistics indicate that 86% of those who receive polio injections do not have polio. Therefore, the vaccine is effective. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Afua is the mother of Fiona and the sister of Tobi. Therefore, Tobi is the uncle of Fiona. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"All birds can fly. Penguins are birds. Therefore, penguins can fly. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"If it rains, the ground gets wet. It rained. Therefore, the ground got wet. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"No reptiles are mammals. Snakes are reptiles. Therefore, snakes are not mammals. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"Every square is a rectangle. This figure is a square. Therefore, this figure is a rectangle. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"If a student studies hard, then the student passes. Ama studied hard. Therefore, Ama passed. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"Either Kofi is at home or at work. Kofi is not at home. Therefore, Kofi is at work. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"All doctors are educated. Kwame is a doctor. Therefore, Kwame is educated. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"If the alarm rings, everyone leaves the building. The alarm rang. Therefore, everyone left the building. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"No fish are birds. Tilapia is a fish. Therefore, Tilapia is not a bird. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Valid"
+  },
+  {
+    "q":"If fuel prices rise, transport fares rise. Transport fares have risen. Therefore, fuel prices rose. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"All lawyers are graduates. Abena is a graduate. Therefore, Abena is a lawyer. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Either Ama is studying or sleeping. Ama is studying. Therefore, Ama is not sleeping. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"All footballers are athletes. Kofi is an athlete. Therefore, Kofi is a footballer. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"If the lights are on, electricity is available. Electricity is available. Therefore, the lights are on. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"No birds are mammals. Whales are not birds. Therefore, whales are mammals. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"Every lecturer teaches students. Akosua teaches students. Therefore, Akosua is a lecturer. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"If Kofi is in Accra, then Kofi is in Ghana. Kofi is in Ghana. Therefore, Kofi is in Accra. This deductive argument is ____.",
+    "options":["Valid","Invalid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"All cars have wheels. My bicycle has wheels. Therefore, my bicycle is a car. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"If Mary is a nurse, then Mary works in a hospital. Mary works in a hospital. Therefore, Mary is a nurse. This deductive argument is ____.",
+    "options":["Invalid","Valid"],
+    "answer":"Invalid"
+  },
+  {
+    "q":"The sun has risen every day in recorded history. Therefore, it will probably rise tomorrow. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"95% of students who attend lectures regularly pass the examination. Ama attends lectures regularly. Therefore, Ama will probably pass. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Most birds can fly. The sparrow is a bird. Therefore, the sparrow can probably fly. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Every December for the past 50 years has been cold in this town. Therefore, this December will probably be cold. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"90% of employees at the company arrive before 8:00 a.m. Kofi works there. Therefore, Kofi probably arrives before 8:00 a.m. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Strong"
+  },
+  {
+    "q":"The weather forecast predicts heavy rain today. Therefore, it will probably rain today. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Every mango I have picked from this tree has been sweet. Therefore, the next mango I pick will probably be sweet. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"Almost all graduates from this university find employment within a year. Abena graduated from this university. Therefore, she will probably find employment within a year. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Strong"
+  },
+  {
+    "q":"The last fifteen buses arrived late. Therefore, today's bus will probably arrive late. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"98% of vaccinated people did not get the disease. Kojo was vaccinated. Therefore, Kojo will probably not get the disease. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Strong"
+  },
+  {
+    "q":"One student in my class cheated on an examination. Therefore, all students in my class cheat on examinations. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Weak"
+  },
+  {
+    "q":"I met two rude taxi drivers today. Therefore, all taxi drivers are rude. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"10% of university students own a motorcycle. Ama is a university student. Therefore, Ama probably owns a motorcycle. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Weak"
+  },
+  {
+    "q":"Few Americans enjoy fufu. John is an American. Therefore, John probably enjoys fufu. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Weak"
+  },
+  {
+    "q":"30% of households own a pet snake. Kofi owns a house. Therefore, Kofi probably owns a pet snake. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"One football player used performance-enhancing drugs. Therefore, all football players use performance-enhancing drugs. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Weak"
+  },
+  {
+    "q":"40% of voters supported Candidate A. Ama is a voter. Therefore, Ama probably supported Candidate A. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"Two of my friends failed the driving test. Therefore, everyone fails the driving test. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Weak"
+  },
+  {
+    "q":"Only 5% of students become pilots. Kwame is a student. Therefore, Kwame will probably become a pilot. This inductive argument is ____.",
+    "options":["Weak","Strong"],
+    "answer":"Weak"
+  },
+  {
+    "q":"45% of dogs have ticks. Therefore, all dogs have ticks. This inductive argument is ____.",
+    "options":["Strong","Weak"],
+    "answer":"Weak"
+  },
+  {
+    "q":"All humans are mortal. Socrates is a human. Therefore, Socrates is mortal. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"No one under 18 can vote in Ghana. Kofi is 16 years old. Therefore, Kofi cannot vote in Ghana. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"All mammals are warm-blooded. Dolphins are mammals. Therefore, dolphins are warm-blooded. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"I drank tea this morning. Therefore, I drank something this morning. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"20 is a multiple of 10. All multiples of 10 are multiples of 5. Therefore, 20 is a multiple of 5. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"If today is Monday, then tomorrow is Tuesday. Today is Monday. Therefore, tomorrow is Tuesday. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"Every square is a rectangle. This figure is a square. Therefore, this figure is a rectangle. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"Kofi married in 2014. He has not been divorced and is not a widower. Therefore, Kofi is not a bachelor. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"No reptiles are mammals. A snake is a reptile. Therefore, a snake is not a mammal. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"All even numbers are divisible by 2. Twenty-four is an even number. Therefore, twenty-four is divisible by 2. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Sound"
+  },
+  {
+    "q":"All cats are pink. Jingo is a cat. Therefore, Jingo is pink. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All mammals are carnivores. Cows are mammals. Therefore, cows are carnivores. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"Humans are the only species that feel pain. Dogs are not humans. Therefore, dogs cannot feel pain. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All birds are mammals. Eagles are birds. Therefore, eagles are mammals. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All fish can fly. Tilapia is a fish. Therefore, Tilapia can fly. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"Every student owns a private jet. Ama is a student. Therefore, Ama owns a private jet. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All countries in Africa are islands. Ghana is in Africa. Therefore, Ghana is an island. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All doctors are robots. Dr. Mensah is a doctor. Therefore, Dr. Mensah is a robot. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"Every university student is over 100 years old. Kojo is a university student. Therefore, Kojo is over 100 years old. This argument is ____.",
+    "options":["Unsound","Sound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All trees can walk. The oak tree is a tree. Therefore, the oak tree can walk. This argument is ____.",
+    "options":["Sound","Unsound"],
+    "answer":"Unsound"
+  },
+  {
+    "q":"All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"No reptiles are birds. Snakes are reptiles. Therefore, snakes are not birds. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"If all lecturers are graduates and Ama is a lecturer, then Ama is a graduate. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"Every square is a rectangle. This figure is a square. Therefore, this figure is a rectangle. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"No birds are mammals. Eagles are birds. Therefore, eagles are not mammals. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"Either Kofi is in Accra or Kumasi. Kofi is not in Kumasi. Therefore, Kofi is in Accra. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"If today is Friday, then tomorrow is Saturday. Today is Friday. Therefore, tomorrow is Saturday. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"All multiples of 10 are multiples of 5. Twenty is a multiple of 10. Therefore, twenty is a multiple of 5. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"No fish are mammals. Tilapia is a fish. Therefore, Tilapia is not a mammal. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"If fuel prices rise, transport fares rise. Fuel prices have risen. Therefore, transport fares have risen. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Deductive"
+  },
+  {
+    "q":"The last ten buses arrived late. Therefore, today's bus will probably arrive late. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"Almost all students who attend lectures pass the examination. Ama attends lectures. Therefore, Ama will probably pass. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"It has rained every afternoon this week. Therefore, it will probably rain this afternoon. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"The weather forecast predicts rain tomorrow. Therefore, it will probably rain tomorrow. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"95% of university graduates find employment within two years. Kojo is a university graduate. Therefore, Kojo will probably find employment within two years. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"Every mango picked from this tree has been sweet. Therefore, the next mango picked from this tree will probably be sweet. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"Most birds can fly. The robin is a bird. Therefore, the robin can probably fly. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"The sign says 'Bridge Closed.' Therefore, the bridge is probably closed. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"The sun has risen every day in recorded history. Therefore, it will probably rise tomorrow. This argument is ____.",
+    "options":["Inductive","Deductive"],
+    "answer":"Inductive"
+  },
+  {
+    "q":"Nearly all smartphones produced by this company have passed quality inspection. This phone was produced by the company. Therefore, it probably passed quality inspection. This argument is ____.",
+    "options":["Deductive","Inductive"],
+    "answer":"Inductive"
+  }
+
+
+
+
+
+
+
+];
+
+let questions = [];
+let userAnswers = [];
+let results = [];
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+    let disabled = quizSubmitted ? "disabled" : "";
+    let optionsHtml = questions[i].options.map(opt =>
+      `<label>
+         <input type="radio" name="q${i}" value="${opt}" ${userAnswers[i]===opt?"checked":""} ${disabled} 
+           onclick="saveAnswer(${i},'${opt}')"> ${opt}
+       </label><br>`
+    ).join("");
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        ${optionsHtml}
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answer : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+
+  checkIfAllAnswered();
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value;
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct = userAnswers[i] === questions[i].answer;
+    results[i] = correct;
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage();
+}
+</script>
+
+</body>
+</html>

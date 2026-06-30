@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Behaviour And Decision Making | IQ Tech</title>
+
+<style>
+/* (Same CSS as before, only minor tweaks for MCQs) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+header { width: 100%; background: #003366; color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+nav { display: flex; justify-content: center; align-items: center; gap: 30px; background: #0055aa; padding: 12px; width: 100%; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+nav a:hover { color: #ffd700; }
+.page { display: flex; justify-content: center; gap: 20px; width: 100%; max-width: 1200px; align-items: flex-start; }
+.ad-side { width: 160px; background: #ddd; text-align: center; padding: 10px; font-weight: bold; border-radius: 10px; min-height: 300px; display: flex; justify-content: center; align-items: center; }
+.container { flex: 1; max-width: 900px; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); padding: 40px; transition: 0.3s ease; }
+.ad-inline { margin: 20px 0; background: #ccc; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; }
+.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.setup input { padding: 14px; border-radius: 12px; border: 1px solid #ddd; font-size: 15px; transition: 0.3s; }
+.setup input:focus { outline: none; border-color: #1e3c72; box-shadow: 0 0 10px rgba(30,60,114,0.3); }
+button { padding: 14px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.3s ease; }
+.start-btn { width: 100%; background: #1e3c72; color: white; margin-bottom: 15px; }
+.start-btn:hover { background: #2a5298; transform: translateY(-2px); }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+.nav-buttons button { background: #2a5298; color: white; flex: 1; }
+.nav-buttons button:hover { background: #1e3c72; }
+#submitAll { display: none; width: 100%; margin-top: 20px; background: #28a745; color: white; }
+#submitAll:hover { background: #1f7d36; }
+.timer { text-align: center; font-weight: bold; font-size: 18px; margin: 20px 0; color: #c0392b; }
+.question-box { background: #f8f9fb; padding: 18px; border-radius: 18px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.question-box p { margin-bottom: 8px; font-weight: 500; }
+.feedback { margin-top: 6px; font-weight: bold; }
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+#scoreBox { margin-top: 20px; padding: 15px; border-radius: 15px; background: #eafaf1; border-left: 6px solid #28a745; font-weight: bold; text-align: center; font-size: 18px; }
+.ad-bottom { width: 100%; background: #ccc; text-align: center; padding: 15px; font-weight: bold; border-radius: 8px; margin-top: 20px; }
+@media(max-width:900px){ .ad-side { display: none; } .setup { grid-template-columns: 1fr; } }
+</style>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech - Human Behaviour And Decision Making Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+
+  <a href="about.html">About</a>
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad</div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// QUESTIONS - Now include options for MCQs
+const questionsOriginal = [
+  {
+    "q":"Which of the following constitutes a complex question in decision-making?",
+    "options":["How should I live?","Why is the sky blue?","What is good for man?","What is the good life?"],
+    "answer":"How should I live?"
+  },
+  {
+    "q":"What is the meaning of the Socratic quote, 'Man, know thyself'?",
+    "options":["That we examine our own nature","That we know our enemies","That we trace our genealogy","That we study our parents well"],
+    "answer":"That we examine our own nature"
+  },
+  {
+    "q":"It is considered 'backward-looking' when we make decisions based on ____.",
+    "options":["Motive","Consequences","Self-interest","Happiness"],
+    "answer":"Motive"
+  },
+  {
+    "q":"'The end justifies the means' is a maxim for ____.",
+    "options":["Consequentialists","Deontologists","Formalists","Moralists"],
+    "answer":"Consequentialists"
+  },
+  {
+    "q":"When we make a subjective evaluation of a circumstance, it is called ____.",
+    "options":["Value judgment","Highest good","Judgmental virtue","Maxim"],
+    "answer":"Value judgment"
+  },
+  {
+    "q":"Why do human beings need rules to guide their actions?",
+    "options":["So that we can live in society","Because we are inferior","To make us upright","Because we mostly do what we do not want"],
+    "answer":"So that we can live in society"
+  },
+  {
+    "q":"Which of the following are rationalist philosophers?",
+    "options":["Aristotle and Kant","Kant and Hume","Hume and Scheff","Kant and Mill"],
+    "answer":"Aristotle and Kant"
+  },
+  {
+    "q":"Which of the following is NOT an expression of emotion?",
+    "options":["Writing","Love","Trust","Anger"],
+    "answer":"Writing"
+  },
+  {
+    "q":"The summum bonum is ____.",
+    "options":["Intrinsically good","Higher","Conditionally good","Consequential"],
+    "answer":"Intrinsically good"
+  },
+  {
+    "q":"Practical rationality is about ____.",
+    "options":["Using reason to apply to situations","Taking pragmatic decisions","Being practical","Happily taking decisions"],
+    "answer":"Using reason to apply to situations"
+  },
+  {
+    "q":"During the time of Socrates, the idea of goodness was associated with ____.",
+    "options":["Function","Objectives","Soul","Accessibility"],
+    "answer":"Function"
+  },
+  {
+    "q":"Which of the following is responsible for informing us of our choices?",
+    "options":["Character","Habits","Ends","Life"],
+    "answer":"Character"
+  },
+  {
+    "q":"According to Socrates, we acquire virtue through ____.",
+    "options":["Wisdom","Gratitude","Benevolence","Happiness"],
+    "answer":"Wisdom"
+  },
+  {
+    "q":"What feature distinguishes humans from other creatures?",
+    "options":["Reason","Sharing","Peaceful character","Cooperation"],
+    "answer":"Reason"
+  },
+  {
+    "q":"Which of the following is NOT a feature of the Highest Good?",
+    "options":["Conditionally good","Universalisable","Intrinsically good","Instrumentally good"],
+    "answer":"Conditionally good"
+  },
+  {
+    "q":"Moral Voluntarists give primacy to ____.",
+    "options":["Will over reason","Reason over desire","Reason over conation","Cognitive over conation"],
+    "answer":"Will over reason"
+  },
+  {
+    "q":"Which school of thought believes that virtue means the exercise of reason and vice is the corruption of reason?",
+    "options":["Rationalism","Consequentialists","Deontologism","Voluntarism"],
+    "answer":"Rationalism"
+  },
+  {
+    "q":"Which of the following philosophers would choose reason over desire?",
+    "options":["Kant","Hobbes","James","Hume"],
+    "answer":"Kant"
+  },
+  {
+    "q":"When we say that the highest good is universalisable, we mean that ____.",
+    "options":["It is not limited to place","It is easy to understand","It is in the universe","It is not difficult to get"],
+    "answer":"It is not limited to place"
+  },
+  {
+    "q":"The assertion that it is only through reason that we can know and achieve what is good is known as ____.",
+    "options":["Moral rationalism","Practical reason","Rational morality","Rationalization"],
+    "answer":"Moral rationalism"
+  },
+  {
+    "q":"Moral responsibility is operational when we accept that humans are ____.",
+    "options":["Free","Restricted","Emotional","Rational"],
+    "answer":"Free"
+  },
+  {
+    "q":"Punishment is sometimes defined as ____.",
+    "options":["Imposing sanctions and restrictions","Helping offenders","Training criminals","Beating up thieves"],
+    "answer":"Imposing sanctions and restrictions"
+  },
+  {
+    "q":"Which of the following is a principle of conscience?",
+    "options":["Principle of reason","Principle of freedom","Principle of emotions","Principle of decision-making"],
+    "answer":"Principle of reason"
+  },
+  {
+    "q":"The inner conviction that something is good or bad is called ____.",
+    "options":["Conscience","Egoism","Morality","Principles"],
+    "answer":"Conscience"
+  },
+  {
+    "q":"Utilitarianism is often criticized for ____.",
+    "options":["Neglecting the minority","Sacrificing the majority","Not helping the poor","Aiding the strong"],
+    "answer":"Neglecting the minority"
+  },
+  {
+    "q":"Hedonists give primacy to ____.",
+    "options":["Happiness","Care","Love","Sharing"],
+    "answer":"Happiness"
+  },
+  {
+    "q":"Which of the following theories states that it is moral to be selfish?",
+    "options":["Egoism","Altruism","Hedonism","Selfishness"],
+    "answer":"Egoism"
+  },
+  {
+    "q":"The admonition that we are naturally packaged to sometimes act spontaneously means that ____.",
+    "options":["We need rules","We have laws","We are humans","We reason"],
+    "answer":"We need rules"
+  },
+  {
+    "q":"When moral obligations are applicable to moral agents based on the circumstance, it is called ____.",
+    "options":["Agent-relative","Relativism","Moral relation","Agent-moral"],
+    "answer":"Agent-relative"
+  },
+  {
+    "q":"Common-sense morality proposes that ____.",
+    "options":["We act based on what we are told","We act without recourse to rules","We do not act at all","We act not based on lies"],
+    "answer":"We act based on what we are told"
+  },
+
+
+
+
+  
+  {
+    "q":"According to the text, what plays a major role in daily human decision-making?",
+    "options":["Reason and emotions/feelings","Only reason","Social status","Only emotions"],
+    "answer":"Reason and emotions/feelings"
+  },
+  {
+    "q":"Practical reasoning helps us understand why humans need to ____.",
+    "options":["Think critically, control emotions and take pragmatic decisions","Avoid all rules","Follow only religious laws","Accumulate wealth"],
+    "answer":"Think critically, control emotions and take pragmatic decisions"
+  },
+  {
+    "q":"Which complex question does Taylor say requires us to first know who we are?",
+    "options":["What is good for man?","How does a car work?","What time is it?","What is the price of bread?"],
+    "answer":"What is good for man?"
+  },
+  {
+    "q":"The Socratic quote 'Man, know thyself' implies that before knowing what is good for us, we must ____.",
+    "options":["Know ourselves","Know our enemies","Know our parents","Know our wealth"],
+    "answer":"Know ourselves"
+  },
+  {
+    "q":"Practical reasoning teaches that every human conduct has ____.",
+    "options":["A motivation or reason","Only legal backing","No cause","Divine origin"],
+    "answer":"A motivation or reason"
+  },
+  {
+    "q":"The two perspectives that inform human conduct are ____.",
+    "options":["Rules as motive and consequences as motive","Emotion and money","Religion and science","Society and family"],
+    "answer":"Rules as motive and consequences as motive"
+  },
+  {
+    "q":"When actions are justified by motive and appeal to principles, the perspective is ____.",
+    "options":["Backward-looking","Forward-looking","Neutral-looking","Side-looking"],
+    "answer":"Backward-looking"
+  },
+  {
+    "q":"Philosophers like Immanuel Kant and H.A. Prichard believe an action must be justified by ____.",
+    "options":["The duty to perform that action","The money it generates","Public opinion","The pleasure it brings"],
+    "answer":"The duty to perform that action"
+  },
+  {
+    "q":"People who believe human conduct must be informed by obedience to rules are called ____.",
+    "options":["Formalists or deontologists","Egoists","Utilitarians","Hedonists"],
+    "answer":"Formalists or deontologists"
+  },
+  {
+    "q":"'Thou shall not kill' and 'Promise-keeping is good' are examples of rules used by ____.",
+    "options":["Deontologists","Altruists","Consequentialists","Voluntarists"],
+    "answer":"Deontologists"
+  },
+  {
+    "q":"The perspective where 'the end justifies the means' is ____.",
+    "options":["Consequences as motive","Rules as motive","Formalism","Rationalism"],
+    "answer":"Consequences as motive"
+  },
+  {
+    "q":"Scholars who argue that actions should be justified by their end results include ____.",
+    "options":["John Stuart Mill and Jeremy Bentham","Plato","Immanuel Kant","H.A. Prichard"],
+    "answer":"John Stuart Mill and Jeremy Bentham"
+  },
+  {
+    "q":"A right action that favours the individual who performs it is promoted by ____.",
+    "options":["Egoists","Utilitarians","Altruists","Deontologists"],
+    "answer":"Egoists"
+  },
+  {
+    "q":"A right action that should satisfy the majority of people affected is promoted by ____.",
+    "options":["Utilitarians","Egoists","Formalists","Rationalists"],
+    "answer":"Utilitarians"
+  },
+  {
+    "q":"When an action should fully satisfy others and not the individual, the proponents are ____.",
+    "options":["Altruists","Utilitarians","Egoists","Hedonists"],
+    "answer":"Altruists"
+  },
+  {
+    "q":"A personal principle or rule that an individual uses in decision-making is called a ____.",
+    "options":["Maxim","Highest good","Value judgment","Moral agent"],
+    "answer":"Maxim"
+  },
+  {
+    "q":"A subjective evaluation of a person, object, or situation is called ____.",
+    "options":["Value judgment","Highest good","Maxim","Practical rationality"],
+    "answer":"Value judgment"
+  },
+  {
+    "q":"The summum bonum is also known as the ____.",
+    "options":["Highest good","Moral agent","Maxim","Value judgment"],
+    "answer":"Highest good"
+  },
+  {
+    "q":"According to Aristotle, the highest good is ____.",
+    "options":["Happiness (eudaimonia)","Pleasure","Good will","Self-interest"],
+    "answer":"Happiness (eudaimonia)"
+  },
+  {
+    "q":"A person who has the capability to act in accordance with right and wrong is called a ____.",
+    "options":["Moral agent","Hedonist","Value judgment","Maxim"],
+    "answer":"Moral agent"
+  },
+  {
+    "q":"In practical reasoning, animals are seen as ____.",
+    "options":["Purely sensual beings subject to causal determination","Purely rational beings","Supreme beings","Both rational and emotional"],
+    "answer":"Purely sensual beings subject to causal determination"
+  },
+  {
+    "q":"The Supreme Being is seen as a ____.",
+    "options":["Purely rational being whose action accords with reason","Sensual being","Emotional being","Moral agent"],
+    "answer":"Purely rational being whose action accords with reason"
+  },
+  {
+    "q":"Humans are described as ____.",
+    "options":["Both sensual and intellectual","Only sensual","Neither rational nor sensual","Only rational"],
+    "answer":"Both sensual and intellectual"
+  },
+  {
+    "q":"Aristotle described humans as ____.",
+    "options":["Rational animals","Emotional animals","Social animals","Moral animals"],
+    "answer":"Rational animals"
+  },
+  {
+    "q":"The categorical sense of rationality is when people ____.",
+    "options":["Behave based on specific reasons","Ignore values","Act without reasons","Act spontaneously"],
+    "answer":"Behave based on specific reasons"
+  },
+  {
+    "q":"Epistemic rationality has the goal to ____.",
+    "options":["Reach truth and avoid falsity","Set desires","Answer 'what should I do?'","Maximize utility"],
+    "answer":"Reach truth and avoid falsity"
+  },
+  {
+    "q":"Practical rationality involves ____.",
+    "options":["Applying reason to choose the best option among alternatives","Acting on emotions only","Acquiring indubitable knowledge","Setting goals and desires"],
+    "answer":"Applying reason to choose the best option among alternatives"
+  },
+  {
+    "q":"Descartes' phrase 'Cogito ergo sum' means ____.",
+    "options":["I think therefore I am","I act therefore I am","I desire therefore I am","I feel therefore I am"],
+    "answer":"I think therefore I am"
+  },
+  {
+    "q":"According to Hume, 'Reason is and must always be a slave of the passions' means ____.",
+    "options":["Emotions motivate actions, not reason","Reason controls emotion","Reason and emotion are equal","Humans have no emotions"],
+    "answer":"Emotions motivate actions, not reason"
+  },
+  {
+    "q":"Moral Rationalism holds that ____.",
+    "options":["Reason sees what is good and directs the will","Will dominates reason","Emotions alone determine good","There is no good or evil"],
+    "answer":"Reason sees what is good and directs the will"
+  },
+
+
+
+
+  
+  {
+    "q":"According to the text, many people recognize that conscience plays a major role in ____.",
+    "options":["Moral life","Economic life","Political life","Legal life"],
+    "answer":"Moral life"
+  },
+  {
+    "q":"Common-sense morality was developed in the ____.",
+    "options":["18th Century","17th Century","16th Century","19th Century"],
+    "answer":"18th Century"
+  },
+  {
+    "q":"Common-sense morality refers to the idea that everyone possesses ____.",
+    "options":["Moral knowledge and the inner ability to abide by it","Scientific knowledge","Religious doctrines only","Legal knowledge"],
+    "answer":"Moral knowledge and the inner ability to abide by it"
+  },
+  {
+    "q":"In common-sense morality, moral principles are known ____.",
+    "options":["Not because of theories, but are known to individuals irrespective of background","Only through religion","Only because scholars propounded theories","Only through society"],
+    "answer":"Not because of theories, but are known to individuals irrespective of background"
+  },
+  {
+    "q":"Common-sense morality becomes relevant when ____.",
+    "options":["We face complex moral situations where norms, religion, or theories do not provide ready answers","Rules are clear","We follow societal norms strictly","We act spontaneously"],
+    "answer":"We face complex moral situations where norms, religion, or theories do not provide ready answers"
+  },
+  {
+    "q":"Common-sense morality does not rely on ____.",
+    "options":["Laid down rules and procedures","Circumstances","The situation at hand","Direct individual involvement"],
+    "answer":"Laid down rules and procedures"
+  },
+  {
+    "q":"Common-sense morality is described as 'agent-relative' because ____.",
+    "options":["Moral obligations apply to moral agents depending on the circumstance","Agents must ignore circumstances","Agents must follow experts","Moral obligations apply equally to all agents"],
+    "answer":"Moral obligations apply to moral agents depending on the circumstance"
+  },
+  {
+    "q":"In the drowning child versus one-million-Cedis watch scenario, common-sense morality would choose to ____.",
+    "options":["Save the child at that moment","Call an expert","Save the watch","Do nothing"],
+    "answer":"Save the child at that moment"
+  },
+  {
+    "q":"Common-sense morality denies that we need ____ to determine the morally right action.",
+    "options":["Experts","Individual involvement","Circumstances","Personal principles"],
+    "answer":"Experts"
+  },
+  {
+    "q":"Some scholars argue that humans need rules and moral theories because humans ____.",
+    "options":["Naturally have the will to do what they are not supposed to do","Always do what they should do","Lack emotions","Are purely rational"],
+    "answer":"Naturally have the will to do what they are not supposed to do"
+  },
+  {
+    "q":"According to Egoism, a good action is one that ____.",
+    "options":["Promotes the interest of the person performing the action","Follows religious law","Promotes the interest of others","Increases pleasure for everyone"],
+    "answer":"Promotes the interest of the person performing the action"
+  },
+  {
+    "q":"According to Altruism, a moral action is one that ____.",
+    "options":["Promotes the interest of others and not the moral agent","Produces pleasure for oneself","Satisfies only the moral agent","Is self-seeking"],
+    "answer":"Promotes the interest of others and not the moral agent"
+  },
+  {
+    "q":"Hedonism teaches that all human actions should be directed toward ____.",
+    "options":["Increasing pleasure, the highest good","Helping the majority","Increasing pain","Obeying rules"],
+    "answer":"Increasing pleasure, the highest good"
+  },
+  {
+    "q":"Utilitarianism, also known as modern hedonism, states that an action is moral if it ____.",
+    "options":["Gives more pleasure than pain for the majority","Benefits only the individual","Gives more pain than pleasure","Follows duty alone"],
+    "answer":"Gives more pleasure than pain for the majority"
+  },
+  {
+    "q":"Conscience is best defined as ____.",
+    "options":["That inner conviction that something is good or bad, right or wrong","Religious doctrine","An external law","A set of societal rules"],
+    "answer":"That inner conviction that something is good or bad, right or wrong"
+  },
+  {
+    "q":"Conscience operates on which two principles?",
+    "options":["Principle of freedom and principle of knowledge of the good","Principle of duty and principle of pleasure","Principle of emotion and principle of law","Principle of society and principle of religion"],
+    "answer":"Principle of freedom and principle of knowledge of the good"
+  },
+  {
+    "q":"The principle of freedom means that ____.",
+    "options":["Without freedom, conscience is useless","Conscience restricts freedom","Freedom means no conscience","Conscience works even on prisoners taking orders"],
+    "answer":"Without freedom, conscience is useless"
+  },
+  {
+    "q":"The principle of knowing the good implies that ____.",
+    "options":["If an individual does not know good or bad, conscience has no role","Conscience creates good","Good is unknowable","We need rules to know good"],
+    "answer":"If an individual does not know good or bad, conscience has no role"
+  },
+  {
+    "q":"According to John Stuart Mill, conscience is ____.",
+    "options":["A complex set of feelings that prevents us from doing wrong","The same as emotions","External to humans","Innate and not acquired"],
+    "answer":"A complex set of feelings that prevents us from doing wrong"
+  },
+  {
+    "q":"In morality, some scholars view the conviction of conscience as a form of ____.",
+    "options":["Punishment","Legal sanction","Reward","Irrelevant"],
+    "answer":"Punishment"
+  }
+
+
+];
+
+let questions = [];
+let userAnswers = [];
+let results = [];
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+    let disabled = quizSubmitted ? "disabled" : "";
+    let optionsHtml = questions[i].options.map(opt =>
+      `<label>
+         <input type="radio" name="q${i}" value="${opt}" ${userAnswers[i]===opt?"checked":""} ${disabled} 
+           onclick="saveAnswer(${i},'${opt}')"> ${opt}
+       </label><br>`
+    ).join("");
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        ${optionsHtml}
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answer : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+
+  checkIfAllAnswered();
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value;
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct = userAnswers[i] === questions[i].answer;
+    results[i] = correct;
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage();
+}
+</script>
+
+</body>
+</html>

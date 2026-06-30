@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course Topics | IQ Tech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#f5f5f5;
+  margin:0;
+}
+header{
+  background:#003366;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+/* LAYOUT */
+.page{
+  display:flex;
+  justify-content:center;
+}
+.container{
+  max-width:700px;
+  margin:20px auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* TOPICS */
+.topic{
+  border:1px solid #ddd;
+  padding:15px;
+  margin:12px auto;
+  border-radius:8px;
+}
+.topic h3{
+  margin:0 0 10px;
+}
+button{
+  padding:10px 18px;
+  background:#003366;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+button:hover{background:#0055aa;}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: #0055aa;
+  padding: 12px;
+  width: 100%;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffd700;
+}
+
+/* ADS */
+.ad-side{
+  width:160px;
+  background:#ddd;
+  text-align:center;
+  padding:12px;
+  font-weight:bold;
+  margin-top:20px;
+}
+.ad-inline{
+  margin:15px 0;
+  background:#ccc;
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+}
+.ad-sports{
+  background:#e6f2ff;
+  border:2px dashed #0055aa;
+  color:#003366;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .ad-side{display:none;}
+}
+
+/* NO QUESTIONS MESSAGE */
+.no-questions {
+  padding: 20px 30px;
+  margin: 20px auto;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  font-size: 20px;
+  color: #555;
+  background-color: #fdfdfd;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>
+  <h2 id="courseTitle">Course Topics</h2>
+</header>
+
+
+<nav>
+  <a href="topics.html">Topics</a>
+  <a href="about.html">About</a>
+</nav>
+
+<!-- TOP BANNER AD -->
+<div class="ad-inline ad-sports">
+  🏀 Top Sports Banner – Today’s Fixtures & Odds
+</div>
+
+<div class="page">
+
+  <!-- LEFT SIDE AD -->
+  <div class="ad-side ad-sports">
+    ⚽ Sports Ad<br>
+    Live Matches<br>
+    Betting Tips
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <p>Select a topic to attempt quiz:</p>
+    
+    <!-- NO QUESTIONS MESSAGE -->
+    <div class="no-questions">
+      No questions on this yet
+    </div>
+
+    <div id="topics"></div>
+  </div>
+
+  <!-- RIGHT SIDE AD -->
+  <div class="ad-side ad-sports">
+    🏆 Sports Ad<br>
+    Match Predictions<br>
+    Bonus Offers
+  </div>
+
+</div>
+
+<!-- BOTTOM BANNER AD -->
+<div class="ad-inline ad-sports">
+  🎯 Bottom Banner – Promotions • Bonuses • Free Bets
+</div>
+
+</body>
+</html>

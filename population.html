@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Causation in Population | IQ Tech</title>
+
+<style>
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Body */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  width: 100%;
+  background: #003366;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 10px;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: #0055aa;
+  padding: 12px;
+  width: 100%;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffd700;
+}
+
+/* Page layout */
+.page {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  align-items: flex-start;
+}
+
+/* Side Ads */
+.ad-side {
+  width: 160px;
+  background: #ddd;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 10px;
+  min-height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Quiz Container */
+.container {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  padding: 40px;
+  transition: 0.3s ease;
+}
+
+/* Inline Ads */
+.ad-inline {
+  margin: 20px 0;
+  background: #ccc;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+/* Quiz Setup Inputs */
+.setup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.setup input {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.setup input:focus {
+  outline: none;
+  border-color: #1e3c72;
+  box-shadow: 0 0 10px rgba(30,60,114,0.3);
+}
+
+/* Buttons */
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.start-btn {
+  width: 100%;
+  background: #1e3c72;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.start-btn:hover {
+  background: #2a5298;
+  transform: translateY(-2px);
+}
+
+/* Navigation Buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.nav-buttons button {
+  background: #2a5298;
+  color: white;
+  flex: 1;
+}
+
+.nav-buttons button:hover {
+  background: #1e3c72;
+}
+
+/* Submit Quiz */
+#submitAll {
+  display: none;
+  width: 100%;
+  margin-top: 20px;
+  background: #28a745;
+  color: white;
+}
+
+#submitAll:hover {
+  background: #1f7d36;
+}
+
+/* Timer */
+.timer {
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 20px 0;
+  color: #c0392b;
+}
+
+/* Question Box */
+.question-box {
+  background: #f8f9fb;
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.question-box p {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.feedback {
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+
+#scoreBox {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #eafaf1;
+  border-left: 6px solid #28a745;
+  font-weight: bold;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Bottom Ad */
+.ad-bottom {
+  width: 100%;
+  background: #ccc;
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .ad-side { display: none; }
+  .setup { grid-template-columns: 1fr; }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech -Causation in Populations  Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad
+
+    </div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// Original quiz JS goes here (all your previous quiz logic remains unchanged
+// QUESTIONS
+const questionsOriginal = [
+  {q:"Researchers randomly split 200 rats into two groups, gave one group nicotine daily for 6 months, and compared lung damage rates between the groups. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"A team looked at 500 patients who already had liver disease and checked how many of them had been heavy alcohol drinkers compared to the general population. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"Scientists selected 1,000 adults who had been smoking for 10 years and 1,000 who had never smoked, then followed them for 15 years to record cancer cases. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"In a lab, 50 mice were randomly assigned to breathe filtered air and 50 to breathe air with high pollution levels, and their lung tissue was examined afterward. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Investigators interviewed 300 people diagnosed with stomach cancer and asked about their diet, work history, and smoking habits to find common exposures. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"A university study used existing hospital records to compare heart disease rates between people who reported regular exercise and those who didn’t. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"Participants were randomly divided into two groups, one received a new vaccine and the other received a placebo, and infection rates were compared after 6 months. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Researchers identified 150 people with skin cancer and analyzed their past sun exposure, use of sunscreen, and family history to find likely causes. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"A study took 800 factory workers already exposed to asbestos and 800 office workers not exposed, then tracked respiratory illness over 20 years. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"A team randomly assigned 100 volunteers to either take a daily vitamin supplement or a placebo and measured cold infection frequency over one winter. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Researchers randomly assigned 300 students to either use a new study app or continue normal studying methods, then compared their exam scores after one semester. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Doctors examined 400 patients who already had diabetes and reviewed their previous eating habits to determine possible causes. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"A research team followed 2,000 people who regularly exercised and 2,000 people who did not exercise for 10 years to compare heart health outcomes. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"Scientists randomly gave one group of plants a new fertilizer and another group normal fertilizer, then measured plant growth after three months. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Researchers interviewed 250 patients suffering from lung disease and asked about their previous workplace conditions and exposure to chemicals. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"A health organization used medical records to compare obesity rates among people with different levels of physical activity. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"Volunteers were randomly separated into two groups, one received a new sleep medication and the other received a placebo, then sleep quality was measured. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Researchers studied 500 people with kidney disease and investigated their previous water intake, diet, and medication use to identify possible causes. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"A study followed teenagers who regularly consumed energy drinks and teenagers who did not for five years to compare health effects. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"Scientists randomly assigned laboratory animals to receive either a new drug or no drug and later measured changes in their behavior. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Researchers examined people diagnosed with food allergies and asked about their childhood diets and environmental exposures. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"A survey tracked people who used different amounts of social media and compared their reported levels of stress over time. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"A medical experiment randomly assigned patients to receive either a new treatment or an existing treatment and compared recovery rates. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Investigators studied 200 people with high blood pressure and looked back at their salt consumption patterns to find possible explanations. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"Researchers observed factory workers who were already exposed to loud noise and compared their hearing loss with workers in quiet environments. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"Scientists randomly assigned volunteers to drink either a caffeinated beverage or a caffeine-free beverage and measured reaction time afterward. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"A research group studied patients who had developed a rare disease and investigated their previous activities and environmental conditions. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]},
+
+{q:"Researchers compared groups of children who had different amounts of screen time and monitored changes in academic performance over several years. What type of cause-and-effect study is this?", answers:["Non-experimental cause-to-effect"]},
+
+{q:"A laboratory experiment randomly gave mice either a high-fat diet or a normal diet and measured weight changes afterward. What type of cause-and-effect study is this?", answers:["Controlled cause-to-effect"]},
+
+{q:"Scientists examined people who had experienced memory problems and reviewed their past lifestyle habits to identify possible risk factors. What type of cause-and-effect study is this?", answers:["Non-experimental effect-to-cause"]}
+];
+
+let questions = [];
+let userAnswers = [];
+let results = []; // stores correct/incorrect
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+
+    let disabled = quizSubmitted ? "disabled" : "";
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        <input type="text"
+          value="${userAnswers[i]}"
+          ${disabled}
+          oninput="saveAnswer(${i}, this.value)">
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answers.join(" / ") : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value.trim();
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// NORMALIZE
+function normalize(text){
+  return text.toUpperCase().replace(/\s+/g,"");
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct=questions[i].answers
+      .some(ans=>normalize(ans)===normalize(userAnswers[i]));
+
+    results[i] = correct;
+
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage(); // reload page to show feedback properly
+}
+</script>
+
+</body>
+</html>

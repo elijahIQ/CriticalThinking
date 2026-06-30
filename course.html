@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Topics | IQ Tech</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;display:flex;flex-direction:column;align-items:center;}
+header{background:#003366;color:white;padding:20px;text-align:center;font-size:24px;font-weight:bold;width:100%;}
+nav{display:flex;justify-content:center;background:#0055aa;padding:10px;}
+nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold;}
+nav a:hover{text-decoration:underline;}
+.container{margin:20px auto;text-align:center; max-width:900px; width:100%; background:white;padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+.topic-btn{display:block;margin:10px auto;padding:12px 20px;font-size:16px;background:#003366;color:white;border:none;border-radius:6px;width:200px;cursor:pointer;}
+.topic-btn:hover{background:#0055aa;}
+.ad-inline{margin:15px 0; background:#ccc; padding:15px; text-align:center; font-weight:bold;}
+.ad-side{width:160px; background:#ddd; text-align:center; padding:10px; font-weight:bold;}
+.page{display:flex;justify-content:center;}
+@media(max-width:900px){.ad-side{display:none;}}
+footer{background:#003366;color:white;padding:15px;text-align:center;margin-top:20px;width:100%;}
+</style>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+<body>
+
+<header>Course Topics</header>
+
+<nav>
+    <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+</nav>
+
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad</div>
+
+    <h2 id="courseName"></h2>
+    <p>Choose to either learn topics or attempt quizzes:</p>
+    <button class="topic-btn" onclick="goTo('learn')">Learn Topics</button>
+    <button class="topic-btn" onclick="goTo('quiz')">Attempt Quiz</button>
+
+    <div class="ad-inline">In-Page Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<footer>&copy; 2026 IQ Tech Platform</footer>
+
+<script>
+const course = localStorage.getItem('selectedCourse') || 'Your Course';
+document.getElementById('courseName').innerText = `Course: ${course.replace('_',' ').toUpperCase()}`;
+
+function goTo(page){
+  if(page==='learn') window.location.href='tutorial.html';
+  else window.location.href='quiz.html';
+}
+</script> 
+
+</body>
+</html>

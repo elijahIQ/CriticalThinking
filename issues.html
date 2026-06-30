@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issues Quiz | IQ Tech</title>
+
+<style>
+/* (Same CSS as before, only minor tweaks for MCQs) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+header { width: 100%; background: #003366; color: white; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+nav { display: flex; justify-content: center; align-items: center; gap: 30px; background: #0055aa; padding: 12px; width: 100%; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+nav a { color: white; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+nav a:hover { color: #ffd700; }
+.page { display: flex; justify-content: center; gap: 20px; width: 100%; max-width: 1200px; align-items: flex-start; }
+.ad-side { width: 160px; background: #ddd; text-align: center; padding: 10px; font-weight: bold; border-radius: 10px; min-height: 300px; display: flex; justify-content: center; align-items: center; }
+.container { flex: 1; max-width: 900px; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); padding: 40px; transition: 0.3s ease; }
+.ad-inline { margin: 20px 0; background: #ccc; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; }
+.setup { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.setup input { padding: 14px; border-radius: 12px; border: 1px solid #ddd; font-size: 15px; transition: 0.3s; }
+.setup input:focus { outline: none; border-color: #1e3c72; box-shadow: 0 0 10px rgba(30,60,114,0.3); }
+button { padding: 14px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.3s ease; }
+.start-btn { width: 100%; background: #1e3c72; color: white; margin-bottom: 15px; }
+.start-btn:hover { background: #2a5298; transform: translateY(-2px); }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+.nav-buttons button { background: #2a5298; color: white; flex: 1; }
+.nav-buttons button:hover { background: #1e3c72; }
+#submitAll { display: none; width: 100%; margin-top: 20px; background: #28a745; color: white; }
+#submitAll:hover { background: #1f7d36; }
+.timer { text-align: center; font-weight: bold; font-size: 18px; margin: 20px 0; color: #c0392b; }
+.question-box { background: #f8f9fb; padding: 18px; border-radius: 18px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.question-box p { margin-bottom: 8px; font-weight: 500; }
+.feedback { margin-top: 6px; font-weight: bold; }
+.correct { color: #28a745; }
+.wrong { color: #c0392b; }
+#scoreBox { margin-top: 20px; padding: 15px; border-radius: 15px; background: #eafaf1; border-left: 6px solid #28a745; font-weight: bold; text-align: center; font-size: 18px; }
+.ad-bottom { width: 100%; background: #ccc; text-align: center; padding: 15px; font-weight: bold; border-radius: 8px; margin-top: 20px; }
+@media(max-width:900px){ .ad-side { display: none; } .setup { grid-template-columns: 1fr; } }
+</style>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>IQ Tech - Issues TRY Quiz</header>
+
+<nav>
+  <a href="topics.html">Topics</a>
+
+  <a href="about.html">About</a>
+</nav>
+
+<div class="page">
+  <div class="ad-side">Left Ad</div>
+
+  <div class="container">
+    <div class="ad-inline">Top Banner Ad</div>
+
+    <div class="setup">
+      <input type="number" id="range" placeholder="Number of Questions (e.g. 20)">
+      <input type="number" id="timeLimit" placeholder="Time (minutes)">
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+    <div class="timer" id="timer"></div>
+
+    <div class="ad-inline">In-Quiz Ad</div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevPage()">Previous</button>
+      <button id="nextBtn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button id="submitAll" onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="scoreBox"></div>
+
+    <div class="ad-bottom">Bottom Banner Ad</div>
+  </div>
+
+  <div class="ad-side">Right Ad</div>
+</div>
+
+<script>
+// QUESTIONS - Now include options for MCQs
+const questionsOriginal = [
+ 
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: How much does Miranda weigh?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Does diet soda taste blander than regular soda?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Does diet sugar contain less sugar than regular sugar?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is abortion immoral?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is Fanta still alive?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is it expensive to sail on a cruise ship?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is Cristiano Ronaldo a better footballer than Lionel Messi?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is there life somewhere on another planet?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: What is the population of Ghana?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is mathematics the most interesting subject?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: How many planets are in the solar system?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is chocolate ice cream better than vanilla ice cream?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Does water boil at 100°C under normal conditions?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is honesty the most important quality in a person?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Who is the current president of Ghana?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is football the greatest sport in the world?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Does the Earth revolve around the Sun?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is modern music better than traditional music?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: How many hours are there in one day?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is studying online better than studying in a classroom?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Does smoking increase the risk of health problems?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is success mainly determined by hard work?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: How many continents are there on Earth?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is artificial intelligence dangerous for humans?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Does exercise help improve physical health?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is friendship more valuable than money?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: What year did Ghana gain independence?",
+    "options":["Non-factual issue","Factual issue"],
+    "answer":"Factual issue"
+  },
+  {
+    "q":"Determine whether the following question raises a factual or a non-factual issue: Is science the best way to understand the world?",
+    "options":["Factual issue","Non-factual issue"],
+    "answer":"Non-factual issue"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Let me tell you why Hank ought not to take the Math course. First, it's too hard, and he'll probably flunk it. Second, he's going to spend the whole term in a state of frustration. Third, he'll probably get depressed and do poorly in all the rest of his courses.",
+    "options":[
+      "Whether Hank will spend the whole term in a state of frustration",
+      "Whether Hank ought to take the Math course",
+      "Whether Hank will get depressed and do poorly in all the rest of his courses",
+      "Whether Hank would flunk the Math course"
+    ],
+    "answer":"Whether Hank ought to take the Math course"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The country has cut the library budget for salaried library workers, and there will not be enough volunteers to make up for the lack of paid workers. Therefore, the library will have to be opened fewer hours next year.",
+    "options":[
+      "Whether there will be enough volunteers to make up for the lack of paid workers",
+      "Whether the library will have to be opened for fewer hours next year",
+      "Whether the country should increase the library budget",
+      "Whether library workers are important"
+    ],
+    "answer":"Whether the library will have to be opened for fewer hours next year"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Pollution of the waters of Accra and Kumasi is due to multiple causes. These include cattle farming, dairy farming, industry, tourism, and urban development. So it is simply not so that the sugar industry is completely responsible for the pollution of waters.",
+    "options":[
+      "Whether pollution is caused by cattle farming, dairy farming, industry, tourism, and urban development",
+      "Whether the sugar industry is partly responsible for the pollution of these waters",
+      "Whether the sugar industry is completely responsible for the pollution of these waters",
+      "Whether pollution of the waters of Accra and Kumasi is due to multiple causes"
+    ],
+    "answer":"Whether the sugar industry is completely responsible for the pollution of these waters"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: It is clear that the mainstream media have lost interest in classical music. For example, the NBC network used to have its own classical orchestra conducted by Arturo Toscanini, but no orchestra exists now. One newspaper used to have thirteen classical music reviewers, but fewer exist today.",
+    "options":[
+      "Whether newspapers are employing fewer writers on classical music",
+      "Whether the mainstream media have lost interest in classical music",
+      "Whether popular taste has turned away from classical music",
+      "Whether classical music is still popular today"
+    ],
+    "answer":"Whether the mainstream media have lost interest in classical music"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: An animal that walks into a rainstorm and stares up at the clouds until water runs into its nostrils and it drowns — well, that's what I call the world's dumbest animal. And that's exactly what young domestic turkeys do.",
+    "options":[
+      "Whether young domestic turkeys are the world's dumbest animals",
+      "Whether young domestic turkeys will drown themselves in the rain",
+      "Whether any domestic animal is dumb enough to drown itself in the rain",
+      "Whether animals understand danger"
+    ],
+    "answer":"Whether young domestic turkeys are the world's dumbest animals"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: John should not buy the expensive laptop because it costs too much, requires costly repairs, and may not be useful for his studies.",
+    "options":[
+      "Whether John should buy the expensive laptop",
+      "Whether laptop repairs are expensive",
+      "Whether John has enough money",
+      "Whether laptops are useful for students"
+    ],
+    "answer":"Whether John should buy the expensive laptop"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The city needs more public buses because many workers arrive late due to limited transportation options.",
+    "options":[
+      "Whether workers arrive late every day",
+      "Whether the city needs more public buses",
+      "Whether transportation is expensive",
+      "Whether buses are comfortable"
+    ],
+    "answer":"Whether the city needs more public buses"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Many students believe online learning is more convenient because they can study from anywhere and manage their own schedules.",
+    "options":[
+      "Whether students have busy schedules",
+      "Whether online learning is more convenient",
+      "Whether schools should close classrooms",
+      "Whether students like technology"
+    ],
+    "answer":"Whether online learning is more convenient"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The government should reduce taxes because high taxes make it difficult for small businesses to survive.",
+    "options":[
+      "Whether small businesses need support",
+      "Whether the government should reduce taxes",
+      "Whether taxes are collected properly",
+      "Whether businesses make profits"
+    ],
+    "answer":"Whether the government should reduce taxes"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Many people argue that exercise improves health because it strengthens the body and reduces the risk of some illnesses.",
+    "options":[
+      "Whether exercise improves health",
+      "Whether people enjoy sports",
+      "Whether illness can be avoided",
+      "Whether gyms are expensive"
+    ],
+    "answer":"Whether exercise improves health"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The school should introduce uniforms because they create equality among students and reduce competition over clothing.",
+    "options":[
+      "Whether students like uniforms",
+      "Whether school uniforms are expensive",
+      "Whether the school should introduce uniforms",
+      "Whether students wear fashionable clothes"
+    ],
+    "answer":"Whether the school should introduce uniforms"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The new road project should continue because it will reduce traffic and improve transportation in the city.",
+    "options":[
+      "Whether the road project should continue",
+      "Whether traffic is a problem",
+      "Whether transportation is important",
+      "Whether roads are expensive to build"
+    ],
+    "answer":"Whether the road project should continue"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Mobile phones should not be allowed during examinations because they may encourage cheating.",
+    "options":[
+      "Whether students use mobile phones",
+      "Whether examinations are difficult",
+      "Whether mobile phones should be banned during examinations",
+      "Whether cheating happens in schools"
+    ],
+    "answer":"Whether mobile phones should be banned during examinations"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The restaurant received many complaints because customers found the food too expensive and the service too slow.",
+    "options":[
+      "Whether customers like restaurants",
+      "Whether the restaurant should improve its service",
+      "Whether food prices are high everywhere",
+      "Whether restaurants make money"
+    ],
+    "answer":"Whether the restaurant should improve its service"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Climate change is caused by human activities such as burning fossil fuels and destroying forests.",
+    "options":[
+      "Whether climate change is caused by human activities",
+      "Whether forests are important",
+      "Whether fossil fuels are useful",
+      "Whether humans affect nature"
+    ],
+    "answer":"Whether climate change is caused by human activities"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The university should provide more scholarships because many talented students cannot afford higher education.",
+    "options":[
+      "Whether universities are expensive",
+      "Whether the university should provide more scholarships",
+      "Whether students want higher education",
+      "Whether scholarships are popular"
+    ],
+    "answer":"Whether the university should provide more scholarships"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Reading books is better than watching movies because books improve imagination and concentration.",
+    "options":[
+      "Whether reading books is better than watching movies",
+      "Whether movies are entertaining",
+      "Whether books are expensive",
+      "Whether people like stories"
+    ],
+    "answer":"Whether reading books is better than watching movies"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The company should allow employees to work from home because it increases productivity and saves transportation costs.",
+    "options":[
+      "Whether employees enjoy working",
+      "Whether the company should allow remote work",
+      "Whether transportation costs are high",
+      "Whether companies need offices"
+    ],
+    "answer":"Whether the company should allow remote work"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Artificial intelligence will change many jobs because machines can perform some tasks faster than humans.",
+    "options":[
+      "Whether machines are intelligent",
+      "Whether artificial intelligence will change jobs",
+      "Whether humans can work faster",
+      "Whether technology is expensive"
+    ],
+    "answer":"Whether artificial intelligence will change jobs"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The government should invest more in healthcare because citizens need better medical services.",
+    "options":[
+      "Whether healthcare services are needed",
+      "Whether the government should invest more in healthcare",
+      "Whether hospitals are large",
+      "Whether doctors earn enough money"
+    ],
+    "answer":"Whether the government should invest more in healthcare"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: School children should spend less time on social media because it affects their academic performance.",
+    "options":[
+      "Whether children use social media",
+      "Whether social media affects academic performance",
+      "Whether children should spend less time on social media",
+      "Whether schools use technology"
+    ],
+    "answer":"Whether children should spend less time on social media"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The park should be protected because it provides clean air and a place for recreation.",
+    "options":[
+      "Whether parks are beautiful",
+      "Whether the park should be protected",
+      "Whether people visit parks",
+      "Whether clean air is important"
+    ],
+    "answer":"Whether the park should be protected"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Students should learn computer programming because technology is important in modern society.",
+    "options":[
+      "Whether programming should be taught to students",
+      "Whether computers are expensive",
+      "Whether technology is changing",
+      "Whether students like computers"
+    ],
+    "answer":"Whether programming should be taught to students"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: The company should stop using plastic packaging because it contributes to environmental pollution.",
+    "options":[
+      "Whether plastic causes pollution",
+      "Whether the company should stop using plastic packaging",
+      "Whether packaging is necessary",
+      "Whether companies make products"
+    ],
+    "answer":"Whether the company should stop using plastic packaging"
+  },
+  {
+    "q":"What is the primary issue discussed in the passage: Public libraries remain important because they provide free access to books, information, and learning resources.",
+    "options":[
+      "Whether libraries provide information",
+      "Whether public libraries remain important",
+      "Whether books are useful",
+      "Whether people read books"
+    ],
+    "answer":"Whether public libraries remain important"
+  }
+
+
+
+
+
+
+];
+
+let questions = [];
+let userAnswers = [];
+let results = [];
+let currentPage = 0;
+let totalQuestions = 0;
+let timerInterval;
+let quizSubmitted = false;
+const pageSize = 5;
+
+// SHUFFLE
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+// START QUIZ
+function startQuiz(){
+  const count = parseInt(document.getElementById("range").value);
+  const minutes = parseInt(document.getElementById("timeLimit").value);
+
+  if(!count || !minutes || count > questionsOriginal.length){
+    alert("Enter valid number of questions and time.");
+    return;
+  }
+
+  clearInterval(timerInterval);
+  document.getElementById("scoreBox").innerHTML="";
+  document.getElementById("timer").innerText="";
+  document.getElementById("submitAll").style.display="none";
+
+  questions = shuffle([...questionsOriginal]).slice(0,count);
+  totalQuestions = questions.length;
+  userAnswers = Array(totalQuestions).fill("");
+  results = Array(totalQuestions).fill(null);
+  quizSubmitted = false;
+  currentPage = 0;
+
+  loadPage();
+  startTimer(minutes*60);
+}
+
+// TIMER
+function startTimer(seconds){
+  timerInterval = setInterval(()=>{
+    let m=Math.floor(seconds/60);
+    let s=seconds%60;
+
+    document.getElementById("timer").innerText=
+      `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+    seconds--;
+  },1000);
+}
+
+// LOAD PAGE
+function loadPage(){
+  const area = document.getElementById("quizArea");
+  area.innerHTML="";
+
+  const start=currentPage*pageSize;
+  const end=Math.min(start+pageSize,totalQuestions);
+
+  for(let i=start;i<end;i++){
+    let disabled = quizSubmitted ? "disabled" : "";
+    let optionsHtml = questions[i].options.map(opt =>
+      `<label>
+         <input type="radio" name="q${i}" value="${opt}" ${userAnswers[i]===opt?"checked":""} ${disabled} 
+           onclick="saveAnswer(${i},'${opt}')"> ${opt}
+       </label><br>`
+    ).join("");
+
+    area.innerHTML+=`
+      <div class="question-box">
+        <p><b>Q${i+1}.</b> ${questions[i].q}</p>
+        ${optionsHtml}
+        <div class="feedback ${results[i]===true?'correct':results[i]===false?'wrong':''}" id="fb${i}">
+          ${results[i]===true ? "Correct!" :
+            results[i]===false ? "Wrong! Correct: "+questions[i].answer : ""}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("prevBtn").style.display =
+    currentPage===0 ? "none":"inline-block";
+
+  document.getElementById("nextBtn").style.display =
+    end===totalQuestions ? "none":"inline-block";
+
+  checkIfAllAnswered();
+}
+
+// SAVE ANSWER
+function saveAnswer(index,value){
+  userAnswers[index] = value;
+  checkIfAllAnswered();
+}
+
+// CHECK IF ALL ANSWERED
+function checkIfAllAnswered(){
+  const allAnswered = userAnswers.every(ans => ans !== "");
+  if(!quizSubmitted){
+    document.getElementById("submitAll").style.display =
+      allAnswered ? "block" : "none";
+  }
+}
+
+// NAVIGATION
+function prevPage(){
+  if(currentPage>0){
+    currentPage--;
+    loadPage();
+  }
+}
+
+function nextPage(){
+  if((currentPage+1)*pageSize<totalQuestions){
+    currentPage++;
+    loadPage();
+  }
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+  if(quizSubmitted) return;
+
+  clearInterval(timerInterval);
+  quizSubmitted = true;
+
+  let score=0;
+
+  for(let i=0;i<totalQuestions;i++){
+    const correct = userAnswers[i] === questions[i].answer;
+    results[i] = correct;
+    if(correct) score++;
+  }
+
+  document.getElementById("submitAll").style.display="none";
+  document.getElementById("scoreBox").innerHTML=
+    `Your Score: ${score} / ${totalQuestions}`;
+
+  loadPage();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | IQ Tech</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f5f5f5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+header{
+  background:#003366;
+  color:white;
+  padding:20px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+  width:100%;
+}
+.container{
+  margin:20px auto;
+  text-align:center;
+  max-width:900px;
+  width:100%;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.course-btn{
+  display:block;
+  margin:15px auto;
+  padding:15px 25px;
+  font-size:18px;
+  background:#003366;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  width:220px;
+}
+.course-btn:hover{background:#0055aa;}
+
+.ad-inline{
+  margin:15px 0;
+  background:#ccc;
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+}
+.ad-sports{
+  background:#e6f2ff;
+  border:2px dashed #0055aa;
+  color:#003366;
+}
+.ad-side{
+  width:160px;
+  background:#ddd;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+}
+.page{
+  display:flex;
+  justify-content:center;
+}
+@media(max-width:900px){
+  .ad-side{display:none;}
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script src="https://www.googletagmanager.com/gtag/js?id=AW-18044013441"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18044013441');
+</script>
+</head>
+
+<body>
+
+<header>Welcome to IQ Tech</header>
+
+<div class="page">
+
+  <div class="ad-side ad-sports">
+    ⚽ Sports Ad<br>Live Matches<br>Betting Tips
+  </div>
+
+  <div class="container">
+
+    <div class="ad-inline ad-sports">
+      🏀 Sports Banner – Today’s Fixtures & Odds
+    </div>
+
+    <h2>Critical Thinking</h2>
+
+    <button class="course-btn" onclick="selectCourse('chapter1')">
+      Chapter 1
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter2')">
+      Chapter 2
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter3')">
+      Chapter 3
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter4')">
+      Chapter 4
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter5')">
+      Chapter 5
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter6')">
+      Chapter 6
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter7')">
+      Chapter 7
+    </button>
+
+    <button class="course-btn" onclick="selectCourse('chapter8')">
+      Chapter 8
+    </button>
+
+    <div class="ad-inline ad-sports">
+      ⚽ Bet Smart • 🏆 Win Big • 🎯 Sports Promotions
+    </div>
+
+  </div>
+
+  <div class="ad-side ad-sports">
+    🏆 Sports Ad<br>Predictions<br>Bonus Offers
+  </div>
+
+</div>
+
+<script>
+function selectCourse(course){
+  localStorage.setItem("selectedCourse", course);
+  localStorage.removeItem("selectedTopic");
+  window.location.href = "topics.html";
+}
+</script>
+
+</body>
+</html>
